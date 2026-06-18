@@ -1,14 +1,8 @@
 node_modules/
-dist/
-.env
-
 server/node_modules/
-projects/admin-panel/node_modules/
 
-.angular/
-.vscode/
-
-server/.env
 .env
+server/.env
 
-*.log
+dist/
+.angular/
