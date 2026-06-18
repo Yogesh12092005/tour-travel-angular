@@ -1,0 +1,43 @@
+.content {
+  min-width: 320px;
+}
+
+.subtitle {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.stars {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.star {
+  color: rgba(0, 0, 0, 0.35);
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.star.filled {
+  color: #ffb300;
+}
+
+.full-width {
+  width: 100%;
+}

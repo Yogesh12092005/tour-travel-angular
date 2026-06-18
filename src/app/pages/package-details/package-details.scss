@@ -1,0 +1,186 @@
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px 0;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 40px 0;
+}
+
+.error-icon {
+  font-size: 42px;
+  width: 42px;
+  height: 42px;
+}
+
+.hero-card {
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+}
+
+.hero-title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+  
+  &:has(mat-icon:first-child) mat-icon {
+    &[data-icon="play_circle"],
+    &:first-child {
+      color: #4caf50;
+    }
+    
+    &[data-icon="flag"] {
+      color: #f44336;
+    }
+  }
+}
+
+.content {
+  padding-top: 18px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stars {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 2px;
+  align-items: center;
+}
+
+.star.filled {
+  color: #ffb300;
+}
+
+.star.empty {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.star {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.price-row {
+  margin-top: 12px;
+}
+
+.price {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.price-sub {
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.description {
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.reviews-card {
+  margin-top: 16px;
+}
+
+.review {
+  padding: 12px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.review:first-of-type {
+  border-top: none;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.review-user {
+  font-weight: 700;
+}
+
+.review-date {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.review-comment {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.empty {
+  opacity: 0.75;
+  padding: 8px 0;
+}

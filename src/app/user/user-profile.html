@@ -1,0 +1,255 @@
+<div class="user-profile-container">
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <mat-spinner></mat-spinner>
+    <p>Loading your profile...</p>
+  </div>
+
+  <!-- Profile Content -->
+  <div class="profile-content" *ngIf="!loading && currentUser">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="user-info">
+        <div class="user-avatar">
+          <mat-icon class="avatar-icon">person</mat-icon>
+        </div>
+        <div class="user-details">
+          <h2>{{ currentUser.fullName }}</h2>
+          <p class="user-email">{{ currentUser.email }}</p>
+          <p class="user-mobile">📱 {{ currentUser.mobile }}</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button mat-raised-button color="primary" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <mat-tab-group [(selectedIndex)]="selectedTab" class="profile-tabs">
+      <!-- Profile Tab -->
+      <mat-tab label="Profile">
+        <div class="tab-content">
+          <mat-card class="profile-card">
+            <mat-card-header>
+              <mat-card-title>Personal Information</mat-card-title>
+              <mat-card-subtitle>Manage your personal details</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <form [formGroup]="profileForm" (ngSubmit)="onProfileUpdate()" class="profile-form">
+                <!-- Full Name -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Full Name</mat-label>
+                  <input matInput 
+                         type="text" 
+                         formControlName="fullName"
+                         [readonly]="!isEditingProfile">
+                  <mat-icon matPrefix>person</mat-icon>
+                  <mat-error *ngIf="profileForm.get('fullName')?.hasError('required')">
+                    Full name is required
+                  </mat-error>
+                  <mat-error *ngIf="profileForm.get('fullName')?.hasError('minlength')">
+                    Name must be at least 2 characters
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Email -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Email Address</mat-label>
+                  <input matInput 
+                         type="email" 
+                         formControlName="email"
+                         [readonly]="!isEditingProfile">
+                  <mat-icon matPrefix>email</mat-icon>
+                  <mat-error *ngIf="profileForm.get('email')?.hasError('required')">
+                    Email is required
+                  </mat-error>
+                  <mat-error *ngIf="profileForm.get('email')?.hasError('email')">
+                    Please enter a valid email address
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Mobile Number -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Mobile Number</mat-label>
+                  <input matInput 
+                         type="tel" 
+                         formControlName="mobile"
+                         [readonly]="!isEditingProfile">
+                  <mat-icon matPrefix>phone</mat-icon>
+                  <mat-error *ngIf="profileForm.get('mobile')?.hasError('required')">
+                    Mobile number is required
+                  </mat-error>
+                  <mat-error *ngIf="profileForm.get('mobile')?.hasError('pattern')">
+                    Please enter a valid 10-digit mobile number
+                  </mat-error>
+                </mat-form-field>
+                
+                <!-- Form Actions -->
+                <div class="form-actions" *ngIf="!isEditingProfile">
+                  <button mat-raised-button color="primary" type="button" (click)="enableEdit()">
+                    <mat-icon>edit</mat-icon>
+                    Edit Profile
+                  </button>
+                </div>
+
+                <div class="form-actions" *ngIf="isEditingProfile">
+                  <button mat-raised-button 
+                          color="primary" 
+                          type="submit"
+                          [disabled]="profileForm.invalid || saving">
+                    <mat-icon>save</mat-icon>
+                    Save Changes
+                  </button>
+                  <button mat-button type="button" (click)="cancelEdit()">
+                    <mat-icon>cancel</mat-icon>
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Account Stats -->
+          <mat-card class="stats-card">
+            <mat-card-header>
+              <mat-card-title>Account Statistics</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <mat-icon class="stat-icon">book</mat-icon>
+                  <div class="stat-info">
+                    <h3>{{ userBookings.length }}</h3>
+                    <p>Total Bookings</p>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <mat-icon class="stat-icon">access_time</mat-icon>
+                  <div class="stat-info">
+                    <h3>{{ formatDate(currentUser.lastLogin) }}</h3>
+                    <p>Last Login</p>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <!-- Booking History Tab -->
+      <mat-tab label="Booking History">
+        <div class="tab-content">
+          <mat-card class="bookings-card">
+            <mat-card-header>
+              <mat-card-title>Your Bookings</mat-card-title>
+              <mat-card-subtitle>View your travel history</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <!-- Bookings Table -->
+              <div class="table-container" *ngIf="userBookings.length > 0; else noBookings">
+                <table mat-table [dataSource]="userBookings">
+                  <!-- Package Title Column -->
+                  <ng-container matColumnDef="packageTitle">
+                    <th mat-header-cell *matHeaderCellDef>Package</th>
+                    <td mat-cell *matCellDef="let booking">
+                      <div class="package-name">
+                        <mat-icon class="package-icon">travel_explore</mat-icon>
+                        {{ booking.packageTitle }}
+                      </div>
+                    </td>
+                  </ng-container>
+
+                  <!-- Travel Date Column -->
+                  <ng-container matColumnDef="travelDate">
+                    <th mat-header-cell *matHeaderCellDef>Travel Date</th>
+                    <td mat-cell *matCellDef="let booking">
+                      {{ formatDate(booking.travelDate) }}
+                    </td>
+                  </ng-container>
+
+                  <!-- Travelers Column -->
+                  <ng-container matColumnDef="travelers">
+                    <th mat-header-cell *matHeaderCellDef>Travelers</th>
+                    <td mat-cell *matCellDef="let booking">
+                      <div class="travelers-info">
+                        <mat-icon class="travelers-icon">people</mat-icon>
+                        {{ booking.travelers }} {{ booking.travelers === 1 ? 'Person' : 'People' }}
+                      </div>
+                    </td>
+                  </ng-container>
+
+                  <!-- Total Price Column -->
+                  <ng-container matColumnDef="totalPrice">
+                    <th mat-header-cell *matHeaderCellDef>Price</th>
+                    <td mat-cell *matCellDef="let booking">
+                      <div class="price-info">
+                        <span class="price">{{ booking.totalPrice | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+                      </div>
+                    </td>
+                  </ng-container>
+
+                  <!-- Status Column -->
+                  <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                    <td mat-cell *matCellDef="let booking">
+                      <mat-chip 
+                        [color]="getStatusColor(booking.status)">
+                        {{ getStatusText(booking.status) }}
+                      </mat-chip>
+                    </td>
+                  </ng-container>
+
+                  <!-- Actions Column -->
+                  <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                    <td mat-cell *matCellDef="let booking">
+                      <button mat-icon-button
+                              color="accent"
+                              (click)="openReviewDialog(booking)"
+                              [disabled]="isReviewed(booking)"
+                              matTooltip="Rate & Review">
+                        <mat-icon>rate_review</mat-icon>
+                      </button>
+                      <button mat-icon-button 
+                              color="primary" 
+                              (click)="viewBookingDetails(booking)"
+                              matTooltip="View Details">
+                        <mat-icon>visibility</mat-icon>
+                      </button>
+                      <button mat-icon-button 
+                              color="warn" 
+                              (click)="cancelBooking(booking._id!)"
+                              matTooltip="Cancel Booking"
+                              *ngIf="booking.status !== 'cancelled' && booking.status !== 'completed'">
+                        <mat-icon>cancel</mat-icon>
+                      </button>
+                    </td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+              </div>
+
+              <!-- No Bookings Template -->
+              <ng-template #noBookings>
+                <div class="empty-bookings">
+                  <mat-icon class="empty-icon">book</mat-icon>
+                  <h3>No Bookings Yet</h3>
+                  <p>You haven't made any bookings yet. Start exploring our amazing travel packages!</p>
+                  <button mat-raised-button color="primary" (click)="navigateToPackages()">
+                    <mat-icon>explore</mat-icon>
+                    Explore Packages
+                  </button>
+                </div>
+              </ng-template>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<h2 mat-dialog-title>Edit Booking</h2>
+
+<div mat-dialog-content>
+  <form [formGroup]="form" class="form">
+    <div class="grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option *ngFor="let s of statuses" [value]="s">{{ s }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Subject</mat-label>
+        <input matInput formControlName="subject" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Message</mat-label>
+        <textarea matInput rows="3" formControlName="message"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Travel Date</mat-label>
+        <input matInput type="date" formControlName="travelDate" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Travelers</mat-label>
+        <input matInput type="number" min="1" formControlName="travelers" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Travel Method</mat-label>
+        <input matInput formControlName="travelMethod" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Payment Status</mat-label>
+        <mat-select formControlName="paymentStatus">
+          <mat-option *ngFor="let ps of paymentStatuses" [value]="ps">{{ ps }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Special Requests</mat-label>
+        <textarea matInput rows="2" formControlName="specialRequests"></textarea>
+      </mat-form-field>
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">Save</button>
+</div>

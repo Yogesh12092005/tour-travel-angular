@@ -1,0 +1,176 @@
+<div class="packages-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Explore Our Tour Packages</h1>
+        <p class="hero-subtitle">Discover amazing destinations across India with our curated tour packages</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters Section -->
+  <section class="filters-section">
+    <div class="container">
+      <div class="filters-container">
+        <div class="filter-group">
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Search</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput 
+                   [(ngModel)]="searchTerm" 
+                   (ngModelChange)="onSearchChange()"
+                   placeholder="Search packages...">
+          </mat-form-field>
+        </div>
+
+        <div class="filter-group">
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Category</mat-label>
+            <mat-select [(ngModel)]="selectedCategory" (selectionChange)="onCategoryChange()">
+              <mat-option *ngFor="let category of categories" [value]="category.value">
+                {{ category.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="filter-group">
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Price Range</mat-label>
+            <mat-select [(ngModel)]="priceRange" (selectionChange)="onPriceRangeChange()">
+              <mat-option *ngFor="let range of priceRanges" [value]="range.value">
+                {{ range.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="filter-group">
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Sort By</mat-label>
+            <mat-select [(ngModel)]="sortBy" (selectionChange)="onSortChange()">
+              <mat-option *ngFor="let option of sortOptions" [value]="option.value">
+                {{ option.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <button mat-raised-button 
+                color="accent" 
+                class="clear-filters-btn"
+                (click)="clearFilters()">
+          <mat-icon>clear</mat-icon>
+          Clear Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages Grid -->
+  <section class="packages-section">
+    <div class="container">
+      <!-- Loading State -->
+      <div *ngIf="loading" class="loading-container">
+        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+        <p>Loading amazing packages...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="error" class="error-container">
+        <mat-icon class="error-icon">error</mat-icon>
+        <p>{{ error }}</p>
+        <button mat-raised-button color="primary" (click)="loadPackages()">
+          <mat-icon>refresh</mat-icon>
+          Try Again
+        </button>
+      </div>
+
+      <!-- Packages Grid -->
+      <div *ngIf="!loading && !error" class="packages-grid">
+        <div class="package-card" *ngFor="let pkg of filteredPackages">
+          <mat-card class="package-card-content">
+            <div class="package-image">
+              <img [src]="pkg.image" [alt]="pkg.title" class="package-img">
+              <div class="package-category">{{ pkg.category }}</div>
+            </div>
+            
+            <div class="package-info">
+              <h3 class="package-title">{{ pkg.title }}</h3>
+              <p class="package-location">
+                <mat-icon>location_on</mat-icon>
+                {{ pkg.location }}
+              </p>
+              <p class="package-start-location">
+                <mat-icon>play_circle</mat-icon>
+                Start: {{ pkg.startLocation || 'Not Specified' }}
+              </p>
+              <p class="package-end-location">
+                <mat-icon>flag</mat-icon>
+                End: {{ pkg.endLocation || 'Not Specified' }}
+              </p>
+              <p class="package-duration">
+                <mat-icon>schedule</mat-icon>
+                {{ pkg.duration }}
+              </p>
+              <p class="package-description">{{ pkg.description }}</p>
+              
+              <div class="package-rating">
+                <div class="stars">
+                  <mat-icon *ngFor="let star of getStars(pkg.rating || 0)" class="star filled">star</mat-icon>
+                  <mat-icon *ngFor="let star of getEmptyStars(pkg.rating || 0)" class="star empty">star_border</mat-icon>
+                </div>
+                <span class="rating-text">{{ pkg.rating || 0 }} ({{ pkg.reviews || 0 }} reviews)</span>
+              </div>
+              
+              <div class="package-highlights">
+                 <h4>Highlights</h4>
+                <ul>
+                   <li *ngFor="let highlight of (pkg.highlights || []).slice(0, 3)">
+                    <mat-icon>check_circle</mat-icon>
+                    {{ highlight }}
+                  </li> 
+                </ul> 
+              </div>
+            </div> 
+            
+            <div class="package-footer">
+              <div class="package-price">
+                <span class="price-label">Starting from</span>
+                <span class="price-amount">{{ formatPrice(pkg.price) }}</span>
+              </div>
+              
+              <div class="package-actions">
+                <button mat-stroked-button 
+                        class="details-btn"
+                        (click)="viewPackageDetails(pkg._id || '')">
+                  <mat-icon>info</mat-icon>
+                  Details
+                </button>
+                <button mat-raised-button 
+                        color="primary"
+                        class="book-btn"
+                        (click)="bookPackage(pkg._id || '')">
+                  <mat-icon>booking</mat-icon>
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+
+      <!-- No Results -->
+      <div *ngIf="!loading && !error && filteredPackages.length === 0" class="no-results">
+        <mat-icon class="no-results-icon">search_off</mat-icon>
+        <h3>No packages found</h3>
+        <p>Try adjusting your filters or search terms to find your perfect tour.</p>
+        <button mat-raised-button color="primary" (click)="clearFilters()">
+          <mat-icon>refresh</mat-icon>
+          Clear Filters
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

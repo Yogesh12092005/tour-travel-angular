@@ -1,0 +1,112 @@
+<div class="booking-success-page">
+  <!-- Success Content -->
+  <main class="success-main">
+    <div class="success-container">
+      <div class="success-card">
+        <!-- Success Icon Section -->
+        <div class="success-icon-section">
+          <div class="success-icon-container">
+            <mat-icon class="success-icon">done_all</mat-icon>
+          </div>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="success-title">Payment Successful!</h1>
+
+        <!-- Confirmation Message -->
+        <p class="confirmation-message">
+          Thank you for choosing YSR Tour & Travels!<br>
+          Your booking has been confirmed and payment processed successfully.
+        </p>
+
+        <!-- Booking Details Summary -->
+        <div class="booking-summary">
+          <div class="summary-header">
+            <mat-icon class="summary-icon">receipt_long</mat-icon>
+            <h3>Booking Details</h3>
+          </div>
+          
+          <div class="summary-content">
+            <div class="detail-row">
+              <mat-icon class="detail-icon">confirmation_number</mat-icon>
+              <div class="detail-content">
+                <span class="detail-label">Booking ID</span>
+                <span class="detail-value">#BK{{ bookingId }}</span>
+              </div>
+            </div>
+
+            <div class="detail-divider"></div>
+
+            <div class="detail-row">
+              <mat-icon class="detail-icon">travel_explore</mat-icon>
+              <div class="detail-content">
+                <span class="detail-label">Package Name</span>
+                <span class="detail-value">{{ packageName }}</span>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <mat-icon class="detail-icon">event</mat-icon>
+              <div class="detail-content">
+                <span class="detail-label">Travel Date</span>
+                <span class="detail-value">{{ travelDate }}</span>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <mat-icon class="detail-icon">people</mat-icon>
+              <div class="detail-content">
+                <span class="detail-label">Number of Travelers</span>
+                <span class="detail-value">{{ travelers }}</span>
+              </div>
+            </div>
+
+            <div class="detail-divider"></div>
+
+            <div class="detail-row total-row">
+              <mat-icon class="detail-icon">payments</mat-icon>
+              <div class="detail-content">
+                <span class="detail-label">Total Paid Amount</span>
+                <span class="detail-value total-amount">{{ totalAmount }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Confirmation Notice -->
+        <!-- <div class="email-notice">
+          <mat-icon class="email-icon">mark_email_read</mat-icon>
+           <span>Booking confirmation has been sent to your Profile in My Ticket Section</span> -->
+        <!-- </div>  -->
+
+        <!-- Action Buttons Section -->
+        <div class="action-buttons">
+          <button mat-raised-button class="primary-button" routerLink="/packages">
+            <mat-icon class="button-icon">explore</mat-icon>
+            Browse More Packages
+          </button>
+          <button mat-stroked-button class="secondary-button" routerLink="/">
+            <mat-icon class="button-icon">home</mat-icon>
+            Back to Home
+          </button>
+        </div>
+
+        <!-- Extra Actions -->
+        <div class="extra-actions">
+          <button mat-button class="action-link" (click)="shareBooking()">
+            <mat-icon class="action-icon">share</mat-icon>
+            Share Booking
+          </button>
+        </div>
+
+        <!-- Support Link -->
+        <div class="support-link">
+          <a href="#" class="support-text" (click)="contactSupport($event)">
+            <mat-icon class="support-icon">support_agent</mat-icon>
+            Need help? Contact Support
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

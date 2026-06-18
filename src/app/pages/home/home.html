@@ -1,0 +1,249 @@
+<div class="home-container">
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+
+      <!-- Text -->
+      <div class="hero-text">
+        <h1 class="fade-in">
+          Discover Amazing Destinations
+        </h1>
+
+        <p class="slide-up">
+          Embark on unforgettable journeys with our expertly crafted travel experiences.
+          From serene backwaters to majestic mountains, discover India's incredible diversity.
+        </p>
+
+        <div class="hero-buttons">
+          <button mat-raised-button color="primary" class="cta-button" (click)="navigateToPackages()">
+            <mat-icon>explore</mat-icon>
+            Explore Packages
+          </button>
+
+          <button mat-raised-button color="accent" class="cta-button" (click)="navigateToContact()">
+            <mat-icon>contact_support</mat-icon>
+            Get Free Quote
+          </button>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="hero-image">
+        <img 
+          src="https://thumbs.dreamstime.com/b/map-india-blue-pushpin-marking-specific-location-detailed-highlights-various-cities-regions-marks-drawing-attention-383619612.jpg"
+          alt="Beautiful India"
+          class="hero-img bounce-soft"
+          loading="lazy"
+        >
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Featured Packages -->
+  <section class="packages-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Tour Packages</h2>
+        <p>Handpicked experiences for every type of traveler</p>
+      </div>
+      
+      <div *ngIf="loading" class="loading-container">
+        <mat-spinner></mat-spinner>
+        <p>Loading amazing packages...</p>
+        <!-- Debug info -->
+        <small style="color: #666; margin-top: 10px;">Debug: Loading state active</small>
+      </div>
+      
+      <div *ngIf="error" class="error-container">
+        <mat-icon class="error-icon">error</mat-icon>
+        <p>{{ error }}</p>
+        <!-- Debug info -->
+        <small style="color: #666; margin-top: 10px;">Debug: Error state active</small>
+      </div>
+      
+      <div class="packages-grid" *ngIf="!loading && !error">
+        <!-- Debug info -->
+        <!-- <div style="grid-column: 1 / -1; text-align: center; margin-bottom: 20px;">
+          <small style="color: #666;">Debug: Showing {{ featuredPackages.length }} packages</small>
+        </div> -->
+        
+        <mat-card class="package-card fade-in" 
+                  *ngFor="let package of featuredPackages" 
+                  (click)="viewPackageDetails(package._id || package.id || '')">
+          <div class="package-image">
+            <img [src]="package.image" [alt]="package.title">
+            <div class="package-badge">
+              <span>{{ package.category }}</span>
+            </div>
+          </div>
+          <mat-card-content class="package-content">
+            <h3>{{ package.title }}</h3>
+            <div class="package-meta">
+              <span class="location">
+                <mat-icon>location_on</mat-icon>
+                {{ package.location }}
+              </span>
+              <span class="duration">
+                <mat-icon>schedule</mat-icon>
+                {{ package.duration }}
+              </span>
+            </div>
+            <p class="package-description">{{ package.description }}</p>
+            
+            <div class="package-highlights" *ngIf="package.highlights && package.highlights.length > 0">
+              <h4>Highlights:</h4>
+              <ul>
+                <li *ngFor="let highlight of package.highlights.slice(0, 2)">{{ highlight }}</li>
+              </ul>
+            </div>
+            
+            <div class="package-rating">
+              <div class="stars">
+                <mat-icon *ngFor="let star of getStars(package.rating || 0)" class="star filled">star</mat-icon>
+                <mat-icon *ngFor="let star of getEmptyStars(package.rating || 0)" class="star empty">star_border</mat-icon>
+              </div>
+              <span class="rating-value">{{ package.rating || 0 }}</span>
+              <span class="reviews">({{ package.reviews || 0 }} reviews)</span>
+            </div>
+            
+            <div class="package-price">
+              <span class="price">₹{{ (package.price || 0).toLocaleString() }}</span>
+              <span class="per-person">per person</span>
+            </div>
+            
+            <button mat-raised-button color="primary" class="package-btn">
+              View Details
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose Our Travel Agency?</h2>
+        <p>We make your travel dreams come true</p>
+      </div>
+      <div class="features-grid">
+        <mat-card class="feature-card slide-up">
+          <div class="feature-icon">
+            <mat-icon>security</mat-icon>
+          </div>
+          <h3>Safe & Secure</h3>
+          <p>Your safety is our priority. All our tours are designed with security and comfort in mind.</p>
+        </mat-card>
+        
+        <mat-card class="feature-card slide-up">
+          <div class="feature-icon">
+            <mat-icon>people</mat-icon>
+          </div>
+          <h3>Expert Guides</h3>
+          <p>Our experienced local guides ensure you get the most authentic and enriching experience.</p>
+        </mat-card>
+        
+        <mat-card class="feature-card slide-up">
+          <div class="feature-icon">
+            <mat-icon>support_agent</mat-icon>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock customer support to assist you before, during, and after your journey.</p>
+        </mat-card>
+        
+        <mat-card class="feature-card slide-up">
+          <div class="feature-icon">
+            <mat-icon>payments</mat-icon>
+          </div>
+          <h3>Best Prices</h3>
+          <p>Competitive pricing without compromising on quality. Get the best value for your money.</p>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <!-- <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our Travelers Say</h2>
+        <p>Real experiences from real travelers</p>
+      </div>
+      <div class="testimonials-grid">
+        <mat-card class="testimonial-card fade-in">
+          <mat-card-content class="testimonial-content">
+            <div class="stars">
+              <mat-icon *ngFor="let star of getStars(5)">star</mat-icon>
+            </div>
+            <p>"Amazing experience! The Kerala backwaters tour exceeded all my expectations. The houseboat was luxurious and the scenery was breathtaking."</p>
+          </mat-card-content>
+          <div class="testimonial-author">
+            <img src="assets/testimonial-1.jpg" alt="Sarah Johnson">
+            <div class="author-info">
+              <h4>Sarah Johnson</h4>
+              <span>New York, USA</span>
+            </div>
+          </div>
+        </mat-card>
+        
+        <mat-card class="testimonial-card fade-in">
+          <mat-card-content class="testimonial-content">
+            <div class="stars">
+              <mat-icon *ngFor="let star of getStars(5)">star</mat-icon>
+            </div>
+            <p>"The Himalayan trek was challenging but incredibly rewarding. Our guide was knowledgeable and the group was fantastic. Highly recommended!"</p>
+          </mat-card-content>
+          <div class="testimonial-author">
+            <img src="assets/testimonial-2.jpg" alt="Michael Chen">
+            <div class="author-info">
+              <h4>Michael Chen</h4>
+              <span>London, UK</span>
+            </div>
+          </div>
+        </mat-card>
+        
+        <mat-card class="testimonial-card fade-in">
+          <mat-card-content class="testimonial-content">
+            <div class="stars">
+              <mat-icon *ngFor="let star of getStars(4)">star</mat-icon>
+              <mat-icon>star_border</mat-icon>
+            </div>
+            <p>"Great cultural experience in Gujarat. The heritage sites were impressive and the local food was delicious. Will definitely book again!"</p>
+          </mat-card-content>
+          <div class="testimonial-author">
+            <img src="assets/testimonial-3.jpg" alt="Emma Rodriguez">
+            <div class="author-info">
+              <h4>Emma Rodriguez</h4>
+              <span>Sydney, Australia</span>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Start Your Journey?</h2>
+        <p>Join thousands of satisfied travelers who have discovered the magic of India with us.</p>
+        <div class="cta-buttons">
+          <button mat-raised-button color="primary" class="cta-large-btn" (click)="navigateToPackages()">
+            <mat-icon>flight_takeoff</mat-icon>
+            Book Now
+          </button>
+          <button mat-raised-button color="accent" class="cta-large-btn" (click)="navigateToContact()">
+            <mat-icon>chat</mat-icon>
+            Get Free Quote
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

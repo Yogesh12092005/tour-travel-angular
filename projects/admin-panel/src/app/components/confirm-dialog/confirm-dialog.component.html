@@ -1,0 +1,39 @@
+<div class="dialog">
+  <div class="header">
+    <div class="title">
+      <mat-icon *ngIf="data.icon" [class]="data.icon === 'delete' ? 'delete-icon' : ''">{{ data.icon }}</mat-icon>
+      <span>{{ data.title }}</span>
+    </div>
+  </div>
+
+  <div class="content">
+    {{ data.message }}
+  </div>
+
+  <div class="warning-message" *ngIf="data.icon === 'delete'">
+    <mat-icon class="warning-icon">warning</mat-icon>
+    <span>This action cannot be undone. Please confirm you want to proceed.</span>
+  </div>
+
+  <div class="actions">
+    <button mat-button 
+            class="cancel-btn"
+            (click)="cancel()"
+            [disabled]="data.loading">
+      <mat-icon>close</mat-icon>
+      {{ data.cancelText || 'Cancel' }}
+    </button>
+    <button mat-raised-button 
+            color="warn" 
+            class="delete-btn"
+            (click)="confirm()"
+            [disabled]="data.loading">
+      <mat-icon *ngIf="!data.loading">delete</mat-icon>
+      <mat-progress-spinner *ngIf="data.loading" 
+                             mode="indeterminate" 
+                             diameter="20" 
+                             strokeWidth="3"></mat-progress-spinner>
+      {{ data.loading ? 'Deleting...' : (data.confirmText || 'Delete') }}
+    </button>
+  </div>
+</div>

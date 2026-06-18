@@ -1,0 +1,179 @@
+<mat-card class="page-card">
+  <mat-card-header class="header">
+    <mat-card-title class="page-title">Overview</mat-card-title>
+    <span class="spacer"></span>
+    <button mat-stroked-button color="primary" (click)="load()">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="loading" *ngIf="loading">
+      <mat-progress-spinner mode="indeterminate" diameter="32"></mat-progress-spinner>
+    </div>
+
+    <div class="stats" *ngIf="!loading">
+      <mat-card class="stat">
+        <div class="stat-inner">
+          <div class="stat-icon">
+            <mat-icon>people</mat-icon>
+          </div>
+          <div class="stat-meta">
+            <div class="stat-title">Total Users</div>
+            <div class="stat-value">{{ stats.totalUsers }}</div>
+          </div>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat">
+        <div class="stat-inner">
+          <div class="stat-icon">
+            <mat-icon>event_available</mat-icon>
+          </div>
+          <div class="stat-meta">
+            <div class="stat-title">Total Bookings</div>
+            <div class="stat-value">{{ stats.totalBookings }}</div>
+          </div>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat">
+        <div class="stat-inner">
+          <div class="stat-icon">
+            <mat-icon>travel_explore</mat-icon>
+          </div>
+          <div class="stat-meta">
+            <div class="stat-title">Total Packages</div>
+            <div class="stat-value">{{ stats.totalPackages }}</div>
+          </div>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat">
+        <div class="stat-inner">
+          <div class="stat-icon">
+            <mat-icon>contact_mail</mat-icon>
+          </div>
+          <div class="stat-meta">
+            <div class="stat-title">Contact Submissions</div>
+            <div class="stat-value">{{ stats.totalContacts }}</div>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="quick-actions-section" *ngIf="!loading">
+      <mat-card class="quick-actions-card">
+        <mat-card-header class="quick-actions-header">
+          <mat-card-title class="section-title">Quick Actions</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="quick-actions-content">
+          <div class="actions-grid">
+            <button mat-raised-button color="primary" class="action-btn" (click)="navigateToPackage()">
+              <mat-icon>add_circle</mat-icon>
+              Add New Package
+            </button>
+            
+            <button mat-raised-button color="accent" class="action-btn" (click)="navigateToUser()">
+              <mat-icon>person_add</mat-icon>
+              Add User
+            </button>
+            
+            <button mat-raised-button color="warn" class="action-btn" (click)="navigateToBookings()">
+              <mat-icon>list_alt</mat-icon>
+              View All Bookings
+            </button>
+            
+            <button mat-stroked-button color="primary" class="action-btn" (click)="navigateToGallery()">
+              <mat-icon>add_photo_alternate</mat-icon>
+              Upload Gallery Image
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- System Notifications Section -->
+    <div class="notifications-section" *ngIf="!loading">
+      <mat-card class="notifications-card">
+        <mat-card-header class="notifications-header">
+          <mat-card-title class="section-title">System Notifications</mat-card-title>
+          <span class="spacer"></span>
+          <button mat-stroked-button color="primary" (click)="loadNotifications()">
+            <mat-icon>refresh</mat-icon>
+            Refresh
+          </button>
+        </mat-card-header>
+        <mat-card-content class="notifications-content">
+          <div class="notifications-list">
+            <div class="notification-item" 
+                 *ngFor="let notification of notifications" 
+                 [class]="'notification-' + notification.type">
+              <div class="notification-icon">
+                <mat-icon>{{ notification.icon }}</mat-icon>
+              </div>
+              <div class="notification-content">
+                <div class="notification-message">{{ notification.message }}</div>
+                <div class="notification-timestamp">{{ notification.timestamp }}</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="no-notifications" *ngIf="notifications.length === 0">
+            <mat-icon class="no-notifications-icon">notifications_off</mat-icon>
+            <p>No recent notifications</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Revenue Summary Section -->
+    <div class="revenue-section" *ngIf="!loading">
+      <mat-card class="revenue-card">
+        <mat-card-header class="revenue-header">
+          <mat-card-title class="section-title">Revenue Summary</mat-card-title>
+          <span class="spacer"></span>
+          <button mat-stroked-button color="primary" (click)="loadRevenueSummary()">
+            <mat-icon>refresh</mat-icon>
+            Refresh
+          </button>
+        </mat-card-header>
+        <mat-card-content class="revenue-content">
+          <div class="revenue-metrics">
+            <div class="revenue-metric">
+              <div class="metric-icon">
+                <mat-icon>payments</mat-icon>
+              </div>
+              <div class="metric-details">
+                <div class="metric-title">Total Revenue</div>
+                <div class="metric-value">₹{{ revenueSummary.totalRevenue.toLocaleString('en-IN') }}</div>
+              </div>
+            </div>
+            
+            <div class="revenue-metric">
+              <div class="metric-icon">
+                <mat-icon>calendar_today</mat-icon>
+              </div>
+              <div class="metric-details">
+                <div class="metric-title">Monthly Revenue</div>
+                <div class="metric-value">₹{{ revenueSummary.monthlyRevenue.toLocaleString('en-IN') }}</div>
+              </div>
+            </div>
+            
+            <div class="revenue-metric">
+              <div class="metric-icon">
+                <mat-icon>check_circle</mat-icon>
+              </div>
+              <div class="metric-details">
+                <div class="metric-title">Total Paid Bookings</div>
+                <div class="metric-value">{{ revenueSummary.totalPaidBookings }}</div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-card-content>
+</mat-card>

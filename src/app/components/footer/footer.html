@@ -1,0 +1,140 @@
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-content">
+      <!-- Company Info -->
+      <div class="footer-section">
+        <div class="footer-logo">
+          <!-- <img src="https://img.icons8.com/color/96/mountain.png" class="logo"> -->
+          <h3>YSR Tour & Travels</h3>
+        </div>
+        <p class="company-description">
+          Your trusted partner for unforgettable travel experiences across India. 
+          We create memories that last a lifetime with our expertly crafted tours.
+        </p>
+        <div class="social-links">
+          <button mat-icon-button class="social-btn" aria-label="Facebook" (click)="openSocialMedia('facebook')">
+            <mat-icon>thumb_up</mat-icon>
+          </button>
+          <button mat-icon-button class="social-btn" aria-label="Twitter" (click)="openSocialMedia('twitter')">
+            <mat-icon>chat</mat-icon>
+          </button>
+          <button mat-icon-button class="social-btn" aria-label="Instagram" (click)="openSocialMedia('instagram')">
+            <mat-icon>photo_camera</mat-icon>
+          </button>
+          <button mat-icon-button class="social-btn" aria-label="YouTube" (click)="openSocialMedia('youtube')">
+            <mat-icon>play_circle</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li>
+            <button mat-button (click)="navigateTo('home')">
+              <mat-icon>home</mat-icon>
+              Home
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateTo('about')">
+              <mat-icon>info</mat-icon>
+              About Us
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateTo('packages')">
+              <mat-icon>card_travel</mat-icon>
+              Tour Packages
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateTo('gallery')">
+              <mat-icon>photo_library</mat-icon>
+              Gallery
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateTo('contact')">
+              <mat-icon>contact_mail</mat-icon>
+              Contact
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Popular Destinations -->
+      <div class="footer-section">
+        <h4>Popular Destinations</h4>
+        <ul class="footer-links">
+          <li>
+            <button mat-button (click)="navigateTo('packages')">
+              <mat-icon>location_on</mat-icon>
+              Kerala Backwaters
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateTo('packages')">
+              <mat-icon>location_on</mat-icon>
+              Himalayan Trek
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateTo('packages')">
+              <mat-icon>location_on</mat-icon>
+              Rajasthan Heritage
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateTo('packages')">
+              <mat-icon>location_on</mat-icon>
+              Goa Beach
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateTo('packages')">
+              <mat-icon>location_on</mat-icon>
+              Gujarat Culture
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <div class="contact-info">
+          <div class="contact-item">
+            <mat-icon>location_on</mat-icon>
+            <span>123 Main Street, Mumbai, Maharashtra 400001, India</span>
+          </div>
+          <div class="contact-item">
+            <mat-icon>phone</mat-icon>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="contact-item">
+            <mat-icon>email</mat-icon>
+            <span>info@ysrtours.com</span>
+          </div>
+          <div class="contact-item">
+            <mat-icon>schedule</mat-icon>
+            <span>Mon-Sat: 9:00 AM - 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p>&copy; {{ getCurrentYear() }} YSR Tour & Travels. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <button mat-button (click)="navigateTo('privacy')">Privacy Policy</button>
+          <button mat-button (click)="navigateTo('terms')">Terms of Service</button>
+          <button mat-button (click)="navigateTo('refund')">Refund Policy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

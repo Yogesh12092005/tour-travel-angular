@@ -1,0 +1,149 @@
+<div class="login-page">
+  <!-- Message Banner -->
+  <div *ngIf="authMessage" class="auth-message-banner">
+    <mat-icon class="message-icon">info</mat-icon>
+    <span class="message-text">{{ authMessage }}</span>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Welcome Back</h1>
+        <p class="hero-subtitle">Sign in to your account or create a new one</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login/Register Section -->
+  <section class="auth-section">
+    <div class="container">
+      <mat-card class="auth-card">
+        <mat-card-header>
+          <mat-card-title>{{ selectedTabIndex === 0 ? 'Login' : 'Sign In' }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-tab-group [(selectedIndex)]="selectedTabIndex" (selectedIndexChange)="onTabChange($event)">
+            <!-- Login Tab -->
+            <mat-tab label="Login">
+              <form [formGroup]="loginForm" #loginFormDir="ngForm" (ngSubmit)="onLoginSubmit(loginFormDir)" class="auth-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Email Address</mat-label>
+                      <input matInput type="email" formControlName="email" placeholder="Enter your email">
+                      <mat-error *ngIf="loginForm.controls['email'].invalid && loginForm.controls['email'].touched">
+                        {{ loginForm.controls['email'].errors?.['required'] ? 'Email is required' : '' }}
+                        {{ loginForm.controls['email'].errors?.['email'] ? 'Please enter a valid email' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Password</mat-label>
+                      <input matInput type="password" formControlName="password" placeholder="Enter your password">
+                      <mat-error *ngIf="loginForm.controls['password'].invalid && loginForm.controls['password'].touched">
+                        {{ loginForm.controls['password'].errors?.['required'] ? 'Password is required' : '' }}
+                        {{ loginForm.controls['password'].errors?.['minlength'] ? 'Password must be at least 6 characters' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button mat-raised-button 
+                          color="primary" 
+                          type="submit"
+                          [disabled]="loginForm.invalid || submitting">
+                    <mat-icon *ngIf="!submitting">send</mat-icon>
+                    <mat-progress-spinner *ngIf="submitting" mode="indeterminate" diameter="20"></mat-progress-spinner>
+                    {{ submitting ? 'Logging In...' : 'Login' }}
+                  </button>
+                </div>
+              </form>
+            </mat-tab>
+
+            <!-- Register Tab -->
+            <mat-tab label="Sign In">
+              <form [formGroup]="registerForm" #registerFormDir="ngForm" (ngSubmit)="onRegisterSubmit(registerFormDir)" class="auth-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Full Name</mat-label>
+                      <input matInput formControlName="name" placeholder="Enter your full name">
+                      <mat-error *ngIf="registerForm.controls['name'].invalid && registerForm.controls['name'].touched">
+                        {{ registerForm.controls['name'].errors?.['required'] ? 'Name is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Email Address</mat-label>
+                      <input matInput type="email" formControlName="email" placeholder="Enter your email">
+                      <mat-error *ngIf="registerForm.controls['email'].invalid && registerForm.controls['email'].touched">
+                        {{ registerForm.controls['email'].errors?.['required'] ? 'Email is required' : '' }}
+                        {{ registerForm.controls['email'].errors?.['email'] ? 'Please enter a valid email' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Phone Number</mat-label>
+                      <input matInput formControlName="phone" placeholder="Enter your phone number">
+                      <mat-error *ngIf="registerForm.controls['phone'].invalid && registerForm.controls['phone'].touched">
+                        {{ registerForm.controls['phone'].errors?.['required'] ? 'Phone number is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Password</mat-label>
+                      <input matInput type="password" formControlName="password" placeholder="Enter your password">
+                      <mat-error *ngIf="registerForm.controls['password'].invalid && registerForm.controls['password'].touched">
+                        {{ registerForm.controls['password'].errors?.['required'] ? 'Password is required' : '' }}
+                        {{ registerForm.controls['password'].errors?.['minlength'] ? 'Password must be at least 6 characters' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Confirm Password</mat-label>
+                      <input matInput type="password" formControlName="confirmPassword" placeholder="Confirm your password">
+                      <mat-error *ngIf="registerForm.controls['confirmPassword'].invalid && registerForm.controls['confirmPassword'].touched">
+                        {{ registerForm.controls['confirmPassword'].errors?.['required'] ? 'Please confirm your password' : '' }}
+                        {{ registerForm.controls['confirmPassword'].errors?.['mismatch'] ? 'Passwords do not match' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button mat-stroked-button 
+                          type="button"
+                          (click)="switchMode('login')"
+                          [disabled]="submitting">
+                    <mat-icon>arrow_back</mat-icon>
+                    Back to Login
+                  </button>
+                  <button mat-raised-button 
+                          color="primary" 
+                          type="submit"
+                          [disabled]="registerForm.invalid || submitting">
+                    <mat-icon *ngIf="!submitting">login</mat-icon>
+                    <mat-progress-spinner *ngIf="submitting" mode="indeterminate" diameter="20"></mat-progress-spinner>
+                    {{ submitting ? 'Signing In...' : 'Sign In' }}
+                  </button>
+                </div>
+              </form>
+            </mat-tab>
+          </mat-tab-group>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,75 @@
+.page-card {
+  border-radius: 14px;
+}
+
+.header {
+  align-items: center;
+  gap: 12px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.search {
+  width: min(340px, 44vw);
+}
+
+.loading {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.table-container {
+  overflow: auto;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.06);
+  text-transform: capitalize;
+}
+
+.badge-completed {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.badge-cancelled {
+  background: rgba(185, 28, 28, 0.12);
+  color: #b91c1c;
+}
+
+.badge-confirmed {
+  background: rgba(107, 114, 128, 0.18);
+  color: #374151;
+}
+
+.badge-pending {
+  background: rgba(234, 179, 8, 0.18);
+  color: #92400e;
+}
+
+.badge-success {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.badge-failed {
+  background: rgba(185, 28, 28, 0.12);
+  color: #b91c1c;
+}
+
+table {
+  min-width: 920px; // Increased to accommodate new column
+}
+
+@media (max-width: 820px) {
+  .search {
+    width: 100%;
+  }
+}

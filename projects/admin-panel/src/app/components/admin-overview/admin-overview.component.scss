@@ -1,0 +1,433 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.stat-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(63, 81, 181, 0.12);
+  color: #3f51b5;
+}
+
+.stat-title {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.page-card {
+  border-radius: 14px;
+}
+
+.header {
+  align-items: center;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+// System Notifications Section
+.notifications-section {
+  margin-top: 24px;
+}
+
+.notifications-card {
+  min-height: 300px;
+}
+
+.notifications-header {
+  align-items: center;
+}
+
+.notifications-content {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  border-left: 4px solid #e3f2fd;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #f0f7ff;
+    transform: translateX(4px);
+  }
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(63, 81, 181, 0.12);
+  color: #3f51b5;
+  flex-shrink: 0;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-message {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.notification-timestamp {
+  font-size: 12px;
+  color: #666;
+}
+
+.notification-booking {
+  border-left-color: #4caf50;
+}
+
+.notification-payment {
+  border-left-color: #2196f3;
+}
+
+.notification-user {
+  border-left-color: #ff9800;
+}
+
+.no-notifications {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.no-notifications-icon {
+  font-size: 48px;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+
+// Revenue Summary Section
+.revenue-section {
+  margin-top: 24px;
+}
+
+.revenue-card {
+  min-height: 200px;
+}
+
+.revenue-header {
+  align-items: center;
+}
+
+.revenue-content {
+  padding: 16px 0;
+}
+
+.revenue-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.revenue-metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: linear-gradient(135deg, #e3f2fd, #3f51b5);
+    transform: translateY(-2px);
+  }
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(63, 81, 181, 0.12);
+  color: #3f51b5;
+}
+
+.metric-details {
+  flex: 1;
+}
+
+.metric-title {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2e7d32;
+  line-height: 1.2;
+}
+
+// Quick Actions Section
+.quick-actions-section {
+  margin-top: 24px;
+}
+
+.quick-actions-card {
+  margin-bottom: 24px;
+}
+
+.quick-actions-header {
+  padding-bottom: 16px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.quick-actions-content {
+  padding: 0;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  min-height: 48px;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+// Recent Bookings Table Section
+.recent-bookings-section {
+  margin-top: 24px;
+}
+
+.bookings-table-card {
+  margin-bottom: 24px;
+}
+
+.bookings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+}
+
+.bookings-content {
+  padding: 0;
+}
+
+.bookings-table-container {
+  overflow-x: auto;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.bookings-table th {
+  background: #f5f5f5;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+}
+
+.bookings-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
+}
+
+.booking-row:hover {
+  background: #f9f9f9;
+}
+
+.user-cell {
+  font-weight: 500;
+  color: #333;
+  min-width: 120px;
+}
+
+.email-cell {
+  color: #666;
+  font-size: 14px;
+  min-width: 180px;
+}
+
+.date-cell {
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.package-cell {
+  color: #333;
+  font-weight: 500;
+  min-width: 150px;
+}
+
+.rating-cell {
+  min-width: 120px;
+}
+
+.rating-display {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star-icon {
+  color: #ffc107;
+  font-size: 16px;
+}
+
+.star-icon.empty {
+  color: #e0e0e0;
+}
+
+.rating-number {
+  margin-left: 8px;
+  font-weight: 500;
+  color: #666;
+}
+
+.no-rating {
+  color: #999;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.status-cell {
+  min-width: 100px;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-paid {
+  background: #e8f5e8;
+  color: #2e7d32;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-failed {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status-refunded {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.status-unknown {
+  background: #e2e3e5;
+  color: #6c757d;
+}
+
+.no-bookings {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.no-bookings-icon {
+  font-size: 48px;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bookings-table {
+    font-size: 14px;
+  }
+  
+  .bookings-table th,
+  .bookings-table td {
+    padding: 8px 12px;
+  }
+  
+  .user-cell,
+  .email-cell,
+  .date-cell,
+  .package-cell,
+  .rating-cell,
+  .status-cell {
+    min-width: auto;
+  }
+}

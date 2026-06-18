@@ -1,0 +1,43 @@
+<mat-sidenav-container class="admin-shell">
+  <mat-sidenav class="admin-sidenav" [mode]="isHandset ? 'over' : 'side'" [opened]="isSidenavOpen">
+    <div class="brand">
+      <div class="brand-title">YSR Admin</div>
+      <div class="brand-subtitle">Tour & Travels</div>
+    </div>
+
+    <div class="admin-user" *ngIf="currentUser">
+      <div class="admin-user-name">{{ currentUser?.name || 'Admin' }}</div>
+      <div class="admin-user-email">{{ currentUser?.email }}</div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <mat-nav-list class="nav">
+      <a mat-list-item *ngFor="let item of menuItems"
+         [routerLink]="item.route"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         >
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="admin-content">
+    <mat-toolbar color="primary" class="topbar">
+      <button mat-icon-button (click)="toggleSidenav()" aria-label="Toggle sidebar">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="topbar-title">Admin Dashboard</span>
+      <span class="spacer"></span>
+      <button mat-icon-button (click)="logout()" aria-label="Logout">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <div class="page">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

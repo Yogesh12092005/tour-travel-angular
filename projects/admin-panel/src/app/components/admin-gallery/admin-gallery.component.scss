@@ -1,0 +1,36 @@
+.page-card {
+  border-radius: 14px;
+}
+
+.header {
+  align-items: center;
+  gap: 12px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.search {
+  width: min(340px, 44vw);
+}
+
+.loading {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.table-container {
+  overflow: auto;
+}
+
+table {
+  min-width: 720px;
+}
+
+@media (max-width: 820px) {
+  .search {
+    width: 100%;
+  }
+}

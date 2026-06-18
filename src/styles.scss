@@ -1,0 +1,308 @@
+@use 'tailwindcss/base';
+@use 'tailwindcss/components';
+@use 'tailwindcss/utilities';
+@use '@angular/material' as mat;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+/* You can add global styles to this file, and also import other style files */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Material Icons font */
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+ .mat-mdc-form-field {
+  width: 100%;
+ }
+
+ .mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  width: 100%;
+ }
+
+ .mat-mdc-form-field .mat-mdc-form-field-flex {
+  width: 100%;
+ }
+
+ .mat-mdc-form-field .mat-mdc-form-field-infix {
+  width: 100%;
+ }
+
+/* Custom animations */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.bounce-soft {
+  animation: bounceSoft 2s infinite;
+}
+
+/* Material Design customizations */
+.mat-mdc-card {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.mat-mdc-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+
+.mat-mdc-raised-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+input.ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input.ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+textarea.ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+textarea.ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+.mat-form-field.ng-invalid.ng-touched .mat-form-field-outline {
+  border-color: red !important;
+}
+
+.mat-form-field.ng-valid.ng-touched .mat-form-field-outline {
+  border-color: green !important;
+}
+
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.mat-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.mat-input-element {
+  font-size: 16px;
+  padding: 8px 0;
+}
+
+.mat-form-field-outline {
+  border-width: 1px;
+  border-radius: 4px;
+}
+
+.mat-form-field-invalid .mat-form-field-outline {
+  border-color: red !important;
+}
+
+.mat-form-field-valid .mat-form-field-outline {
+  border-color: green !important;
+}
+
+/* Specific style for email field in contact form */
+input[name="email"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input[name="email"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+/* Specific style for phone field in contact form */
+input[name="phone"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input[name="phone"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+/* Specific style for subject field in contact form */
+input[name="subject"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input[name="subject"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+/* Specific style for message field in contact form */
+textarea[name="message"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+textarea[name="message"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+.mat-form-field.ng-invalid.ng-touched .mat-form-field-outline {
+  border-color: red !important;
+}
+
+.mat-form-field.ng-valid.ng-touched .mat-form-field-outline {
+  border-color: green !important;
+}
+
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.mat-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.mat-input-element {
+  font-size: 16px;
+  padding: 8px 0;
+}
+
+.mat-form-field-outline {
+  border-width: 1px;
+  border-radius: 4px;
+}
+
+.mat-form-field-invalid .mat-form-field-outline {
+  border-color: red !important;
+}
+
+.mat-form-field-valid .mat-form-field-outline {
+  border-color: green !important;
+}
+
+/* Specific style for email field in contact form */
+input[name="email"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input[name="email"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+/* Specific style for phone field in contact form */
+input[name="phone"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input[name="phone"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+/* Specific style for subject field in contact form */
+input[name="subject"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input[name="subject"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+/* Specific style for message field in contact form */
+textarea[name="message"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+textarea[name="message"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+/* Travel Date Field Style */
+input[name="travelDate"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input[name="travelDate"].ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+/* Travelers Field Style */
+input[name="travelers"].ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+input[name="travelers"].ng-valid.ng-touched {
+  border: 1px solid green;
+}

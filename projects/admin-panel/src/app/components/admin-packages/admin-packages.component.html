@@ -1,0 +1,74 @@
+<mat-card class="page-card">
+  <mat-card-header class="header">
+    <mat-card-title class="page-title">Packages</mat-card-title>
+    <span class="spacer"></span>
+    <mat-form-field appearance="outline" class="search">
+      <mat-label>Search</mat-label>
+      <input matInput [formControl]="filterControl" placeholder="Title / Category / Location" />
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="add()">
+      <mat-icon>add</mat-icon>
+      Add
+    </button>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="loading" *ngIf="loading">
+      <mat-progress-spinner mode="indeterminate" diameter="32"></mat-progress-spinner>
+    </div>
+
+    <div class="table-container" *ngIf="!loading">
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z0">
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef>Title</th>
+          <td mat-cell *matCellDef="let row">{{ row.title }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef>Category</th>
+          <td mat-cell *matCellDef="let row">{{ row.category }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>Price</th>
+          <td mat-cell *matCellDef="let row">{{ row.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rating">
+          <th mat-header-cell *matHeaderCellDef>Rating</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="stars">
+              <mat-icon *ngFor="let star of getStars(row.rating || 0)" class="star filled">star</mat-icon>
+              <mat-icon *ngFor="let star of getEmptyStars(row.rating || 0)" class="star empty">star_border</mat-icon>
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="reviews">
+          <th mat-header-cell *matHeaderCellDef>Reviews</th>
+          <td mat-cell *matCellDef="let row">{{ row.reviews || 0 }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="available">
+          <th mat-header-cell *matHeaderCellDef>Available</th>
+          <td mat-cell *matCellDef="let row">{{ row.available ? 'Yes' : 'No' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button color="primary" (click)="edit(row)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="delete(row)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>

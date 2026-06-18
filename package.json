@@ -1,0 +1,69 @@
+{
+  "name": "tour-travel-angular",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "npm run dev",
+    "start:frontend": "ng serve tour-travel-angular --port 4200",
+    "start:admin": "ng serve admin-panel --port 4201",
+    "start:backend": "cd server && npm start",
+    "build": "ng build",
+    "build:frontend": "ng build tour-travel-angular",
+    "build:admin": "ng build admin-panel",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "serve:ssr:tour-travel-angular": "node dist/tour-travel-angular/server/server.mjs",
+    "server": "cd server && npm run server",
+    "dev": "concurrently \"npm run server\" \"npm run start:frontend\"",
+    "dev:all": "concurrently \"npm run server\" \"npm run start:frontend\" \"npm run start:admin\"",
+    "install-server": "cd server && npm install"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "packageManager": "npm@11.7.0",
+  "dependencies": {
+    "@angular/animations": "^21.0.6",
+    "@angular/cdk": "^21.0.5",
+    "@angular/common": "^21.0.0",
+    "@angular/compiler": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/forms": "^21.0.0",
+    "@angular/material": "^21.0.5",
+    "@angular/platform-browser": "^21.0.0",
+    "@angular/platform-server": "^21.0.0",
+    "@angular/router": "^21.0.0",
+    "@angular/ssr": "^21.0.4",
+    "chart.js": "^4.5.1",
+    "express": "^5.1.0",
+    "ng2-charts": "^10.0.0",
+    "ngx-mask": "^21.0.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "^0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.0.4",
+    "@angular/cli": "^21.0.4",
+    "@angular/compiler-cli": "^21.0.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^20.17.19",
+    "autoprefixer": "^10.4.23",
+    "concurrently": "^9.1.2",
+    "jsdom": "^27.1.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.0",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}

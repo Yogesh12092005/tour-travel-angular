@@ -1,0 +1,72 @@
+.page-card {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.status-filter {
+  width: 180px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.table-container {
+  overflow: auto;
+}
+
+.stars {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 2px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.star.filled {
+  color: #ffb300;
+}
+
+.star.empty {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.star {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cell-stack .primary {
+  font-weight: 600;
+}
+
+.cell-stack .secondary {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+div.empty {
+  padding: 16px;
+  opacity: 0.75;
+}

@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Rate & Review</h2>
+
+<mat-dialog-content class="content">
+  <div class="subtitle" *ngIf="data.packageTitle">{{ data.packageTitle }}</div>
+
+  <div class="stars">
+    <button
+      type="button"
+      class="star-btn"
+      *ngFor="let s of stars"
+      (click)="setRating(s)"
+      [disabled]="submitting"
+      aria-label="Rate {{ s }}"
+    >
+      <mat-icon class="star" [class.filled]="isFilled(s)">
+        {{ isFilled(s) ? 'star' : 'star_border' }}
+      </mat-icon>
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Comment (optional)</mat-label>
+    <textarea matInput rows="4" [formControl]="form.controls.comment"></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="close()" [disabled]="submitting">Cancel</button>
+  <button mat-raised-button color="primary" type="button" (click)="submit()" [disabled]="submitting">
+    <mat-progress-spinner *ngIf="submitting" mode="indeterminate" diameter="18"></mat-progress-spinner>
+    <span *ngIf="!submitting">Submit</span>
+  </button>
+</mat-dialog-actions>

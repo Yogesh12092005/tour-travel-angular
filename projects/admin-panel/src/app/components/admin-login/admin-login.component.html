@@ -1,0 +1,55 @@
+<div class="admin-login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo-section">
+        <div class="logo-wrapper">
+          <mat-icon class="admin-icon">admin_panel_settings</mat-icon>
+        </div>
+        <h1>Admin Panel</h1>
+        <p>YSR Tour & Travels</p>
+      </div>
+    </div>
+    
+    <div class="login-content">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <div class="form-field-group">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Email Address</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="Enter your email">
+            <mat-icon matPrefix class="field-icon">email</mat-icon>
+            <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+              Email is required
+            </mat-error>
+            <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+              Please enter a valid email
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-field-group">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Password</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Enter your password">
+            <mat-icon matPrefix class="field-icon">lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility($event)" class="toggle-password">
+              <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+              Password is required
+            </mat-error>
+            <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+              Password must be at least 6 characters
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <button mat-raised-button type="submit" class="login-button" color="primary" 
+                [disabled]="loading || loginForm.invalid">
+          <mat-icon *ngIf="!loading" class="button-icon">login</mat-icon>
+          <mat-spinner *ngIf="loading" diameter="20" class="button-spinner"></mat-spinner>
+          <span class="button-text">{{ loading ? 'Authenticating...' : 'Sign In' }}</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

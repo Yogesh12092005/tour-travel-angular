@@ -1,0 +1,352 @@
+<div class="booking-page">
+  <!-- Redirecting Overlay -->
+  <div class="redirecting-overlay" *ngIf="redirecting">
+    <div class="redirecting-content">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+      <h3>Redirecting to Payment...</h3>
+      <p>Please wait while we redirect you to the payment page</p>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Book Your Dream Vacation</h1>
+        <p class="hero-subtitle">Complete the form below to secure your perfect travel experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="booking-section">
+    <div class="container">
+      <div class="booking-grid">
+        
+        <!-- Package Details Card -->
+        <div class="package-details-section" *ngIf="selectedPackage">
+          <mat-card class="package-card">
+            <!-- Package Banner Image -->
+            <div class="package-banner">
+              <img [src]="selectedPackage.image" [alt]="selectedPackage.title" class="banner-image">
+              <div class="banner-overlay">
+                <div class="package-category">
+                  <mat-icon>{{ getCategoryIcon(selectedPackage.category) }}</mat-icon>
+                  <span>{{ selectedPackage.category }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Package Title and Rating -->
+            <div class="package-header">
+              <h2 class="package-title">{{ selectedPackage.title }}</h2>
+              <div class="package-rating" *ngIf="(selectedPackage.rating ?? 0) > 0">
+                <div class="stars">
+                  <mat-icon *ngFor="let star of getStars(selectedPackage.rating ?? 0)" class="star filled">star</mat-icon>
+                  <mat-icon *ngFor="let star of getEmptyStars(selectedPackage.rating ?? 0)" class="star empty">star_border</mat-icon>
+                </div>
+                <span class="rating-text">{{ selectedPackage.rating ?? 0 }} ({{ selectedPackage.reviews ?? 0 }} reviews)</span>
+              </div>
+            </div>
+
+            <!-- Key Information -->
+            <div class="key-info">  
+              <div class="info-item">
+                <mat-icon class="info-icon">location_on</mat-icon>
+                <div class="info-content">
+                  <span class="info-label">📍 Location</span>
+                  <span class="info-value">{{ selectedPackage.location }}</span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <mat-icon class="info-icon">play_arrow</mat-icon>
+                <div class="info-content">
+                  <span class="info-label">🚀 Start Location</span>
+                  <span class="info-value">{{ selectedPackage.startLocation || 'Not Specified' }}</span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <mat-icon class="info-icon">flag</mat-icon>
+                <div class="info-content">
+                  <span class="info-label">🏁 End Location</span>
+                  <span class="info-value">{{ selectedPackage.endLocation || 'Not Specified' }}</span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <mat-icon class="info-icon">schedule</mat-icon>
+                <div class="info-content">
+                  <span class="info-label">⏱ Duration</span>
+                  <span class="info-value">{{ selectedPackage.duration }}</span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <mat-icon class="info-icon">payments</mat-icon>
+                <div class="info-content">
+                  <span class="info-label">💰 Price per person</span>
+                  <span class="info-value price">{{ formatPrice(selectedPackage.price) }}</span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <mat-icon class="info-icon">category</mat-icon>
+                <div class="info-content">
+                  <span class="info-label">🏷 Package Type</span>
+                  <span class="info-value">{{ selectedPackage.category }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="package-description">
+              <h3>About This Package</h3>
+              <p>{{ selectedPackage.description }}</p>
+            </div>
+
+            <!-- What's Included -->
+            <div class="included-section" *ngIf="selectedPackage.inclusions && selectedPackage.inclusions.length > 0">
+              <h3 class="section-title">
+                <mat-icon class="section-icon">check_circle</mat-icon>
+                What's Included
+              </h3>
+              <div class="included-items">
+                <div class="included-item" *ngFor="let item of selectedPackage.inclusions">
+                  <mat-icon class="item-icon">check</mat-icon>
+                  <span>{{ item }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- What's Not Included -->
+            <div class="excluded-section" *ngIf="selectedPackage.exclusions && selectedPackage.exclusions.length > 0">
+              <h3 class="section-title">
+                <mat-icon class="section-icon">cancel</mat-icon>
+                What's Not Included
+              </h3>
+              <div class="excluded-items">
+                <div class="excluded-item" *ngFor="let item of selectedPackage.exclusions">
+                  <mat-icon class="item-icon">remove</mat-icon>
+                  <span>{{ item }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Why Choose This Package -->
+            <div class="why-choose-section">
+                <h3 class="section-title">
+                  <mat-icon class="section-icon">star</mat-icon>
+                  Why Choose This Package?
+                </h3>
+              <div class="why-choose-points">
+                <div class="point-item" *ngFor="let highlight of (selectedPackage.highlights || []).slice(0, 4)">
+                  <mat-icon class="point-icon">arrow_right</mat-icon>
+                  <span>{{ highlight }}</span>
+                </div>
+              </div>
+            </div>
+          </mat-card>
+        </div>
+
+        <!-- Booking Form Section -->
+        <div class="form-section">
+          <mat-card class="booking-card">
+            <mat-card-header class="form-header">
+              <div class="user-info" *ngIf="isUserLoggedIn()">
+                <mat-icon class="user-icon">person</mat-icon>
+                <span class="user-text">Logged in as: {{ getDisplayName() }}</span>
+              </div>
+              <mat-card-title class="form-title">Booking Information</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <form [formGroup]="bookingForm" class="booking-form">
+                <!-- Selected Package Summary -->
+                <div *ngIf="selectedPackage" class="booking-summary">
+                  <div class="summary-item">
+                    <span class="summary-label">Package:</span>
+                    <span class="summary-value">{{ selectedPackage.title }}</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="summary-label">Price per person:</span>
+                    <span class="summary-value">{{ formatPrice(selectedPackage.price) }}</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="summary-label">Number of travelers:</span>
+                    <span class="summary-value">{{ bookingForm.get('travelers')?.value || 1 }}</span>
+                  </div>
+                  
+                  <!-- GST Pricing Breakdown -->
+                  <div class="pricing-breakdown">
+                    <div class="price-item">
+                      <span class="price-label">Base Price ({{ bookingForm.get('travelers')?.value || 1 }} × {{ formatPrice(selectedPackage.price) }})</span>
+                      <span class="price-value">{{ formatPrice(basePrice) }}</span>
+                    </div>
+                    <div class="price-item gst-item">
+                      <span class="price-label">GST ({{ gstPercentage }}%)</span>
+                      <span class="price-value gst-value">{{ formatPrice(gstAmount) }}</span>
+                    </div>
+                    <div class="price-item total-item">
+                      <span class="price-label total-label">Total Price</span>
+                      <span class="price-value total-value">{{ formatPrice(totalPrice) }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Form Fields -->
+                <div class="form-grid">
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Full Name *</mat-label>
+                      <input matInput formControlName="name" placeholder="Enter your full name">
+                      <mat-icon matSuffix>person</mat-icon>
+                      <mat-error *ngIf="bookingForm.controls['name'].invalid && bookingForm.controls['name'].touched">
+                        {{ bookingForm.controls['name'].errors?.['required'] ? 'Name is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Email Address *</mat-label>
+                      <input matInput type="email" formControlName="email" placeholder="your.email@example.com">
+                      <mat-icon matSuffix>email</mat-icon>
+                      <mat-error *ngIf="bookingForm.controls['email'].invalid && bookingForm.controls['email'].touched">
+                        {{ bookingForm.controls['email'].errors?.['required'] ? 'Email is required' : '' }}
+                        {{ bookingForm.controls['email'].errors?.['email'] ? 'Please enter a valid email' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Phone Number *</mat-label>
+                      <input matInput formControlName="phone" placeholder="+91 98765 43210">
+                      <mat-icon matSuffix>phone</mat-icon>
+                      <mat-error *ngIf="bookingForm.controls['phone'].invalid && bookingForm.controls['phone'].touched">
+                        {{ bookingForm.controls['phone'].errors?.['required'] ? 'Phone number is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Travel Date *</mat-label>
+                      <input matInput type="date" formControlName="travelDate">
+                      <mat-icon matSuffix>calendar_today</mat-icon>
+                      <mat-error *ngIf="bookingForm.controls['travelDate'].invalid && bookingForm.controls['travelDate'].touched">
+                        {{ bookingForm.controls['travelDate'].errors?.['required'] ? 'Travel date is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Number of Travelers *</mat-label>
+                      <input matInput type="number" formControlName="travelers" placeholder="1" min="1">
+                      <mat-icon matSuffix>people</mat-icon>
+                      <mat-error *ngIf="bookingForm.controls['travelers'].invalid && bookingForm.controls['travelers'].touched">
+                        {{ bookingForm.controls['travelers'].errors?.['required'] ? 'Number of travelers is required' : '' }}
+                        {{ bookingForm.controls['travelers'].errors?.['min'] ? 'At least 1 traveler is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Travel Method *</mat-label>
+                      <mat-select formControlName="travelMethod">
+                        <mat-option value="">Select Travel Method</mat-option>
+                        <mat-option value="car">
+                          <mat-icon>directions_car</mat-icon>
+                          Car
+                        </mat-option>
+                        <mat-option value="bus">
+                          <mat-icon>directions_bus</mat-icon>
+                          Bus
+                        </mat-option>
+                        <mat-option value="train">
+                          <mat-icon>train</mat-icon>
+                          Train
+                        </mat-option>
+                        <mat-option value="flight">
+                          <mat-icon>flight</mat-icon>
+                          Flight
+                        </mat-option>
+                      </mat-select>
+                      <mat-icon matSuffix>commute</mat-icon>
+                      <mat-error *ngIf="bookingForm.controls['travelMethod'].invalid && bookingForm.controls['travelMethod'].touched">
+                        {{ bookingForm.controls['travelMethod'].errors?.['required'] ? 'Travel method is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Message *</mat-label>
+                      <textarea matInput formControlName="message" rows="4" placeholder="Tell us about your travel plans and any specific requirements..."></textarea>
+                      <mat-icon matSuffix>message</mat-icon>
+                      <mat-error *ngIf="bookingForm.controls['message'].invalid && bookingForm.controls['message'].touched">
+                        {{ bookingForm.controls['message'].errors?.['required'] ? 'Message is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Special Requests</mat-label>
+                      <textarea matInput formControlName="specialRequests" rows="3" placeholder="Any special requirements or preferences?"></textarea>
+                      <mat-icon matSuffix>chat</mat-icon>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <!-- Hidden Fields -->
+                <input type="hidden" formControlName="packageId">
+                <input type="hidden" formControlName="subject">
+
+                <!-- Submit Button -->
+               <div class="form-actions">
+                  <!-- <button mat-stroked-button 
+                          type="button"
+                          (click)="resetForm()"
+                          [disabled]="submitting">
+                    <mat-icon>clear</mat-icon>
+                    Clear Form
+                  </button> -->
+                  <button mat-raised-button 
+                          color="primary" 
+                          type="button"
+                          (click)="onSubmit()"
+                          [disabled]="bookingForm.invalid || submitting">
+                    <mat-icon *ngIf="!submitting">send</mat-icon>
+                    <mat-progress-spinner *ngIf="submitting" mode="indeterminate" diameter="20"></mat-progress-spinner>
+                    {{ submitting ? 'Sending...' : 'Submit Booking' }}
+                  </button>
+                </div>
+              </form>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- No Package Selected State -->
+  <section class="no-package-section" *ngIf="!selectedPackage">
+    <div class="container">
+      <mat-card class="no-package-card">
+        <mat-card-content class="text-center">
+          <mat-icon class="no-package-icon">travel_explore</mat-icon>
+          <h2>No Package Selected</h2>
+          <p>Please select a package from our <a routerLink="/packages">packages page</a> before proceeding with booking.</p>
+          <button mat-raised-button color="primary" routerLink="/packages">
+            <mat-icon>explore</mat-icon>
+            Browse Packages
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+</div>

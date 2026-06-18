@@ -1,0 +1,100 @@
+<div class="package-details-page">
+  <div class="container">
+    <div class="loading" *ngIf="loading">
+      <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+      <p>Loading package details...</p>
+    </div>
+
+    <div class="error" *ngIf="!loading && error">
+      <mat-icon class="error-icon">error</mat-icon>
+      <p>{{ error }}</p>
+      <button mat-raised-button color="primary" (click)="backToPackages()">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Packages
+      </button>
+    </div>
+
+    <div *ngIf="!loading && !error && package">
+      <mat-card class="hero-card">
+        <div class="hero">
+          <img class="hero-image" [src]="package.image" [alt]="package.title" />
+          <div class="hero-overlay">
+            <div class="hero-title">{{ package.title }}</div>
+            <div class="hero-meta">
+              <span class="meta">
+                <mat-icon>location_on</mat-icon>
+                {{ package.location }}
+              </span>
+              <span class="meta">
+                <mat-icon>play_circle</mat-icon>
+                Start: {{ package.startLocation || 'Not Specified' }}
+              </span>
+              <span class="meta">
+                <mat-icon>flag</mat-icon>
+                End: {{ package.endLocation || 'Not Specified' }}
+              </span>
+              <span class="meta">
+                <mat-icon>schedule</mat-icon>
+                {{ package.duration }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <mat-card-content class="content">
+          <div class="rating-row">
+            <div class="stars">
+              <mat-icon *ngFor="let star of getStars(package.rating || 0)" class="star filled">star</mat-icon>
+              <mat-icon *ngFor="let star of getEmptyStars(package.rating || 0)" class="star empty">star_border</mat-icon>
+            </div>
+            <div class="rating-text">
+              {{ package.rating || 0 }} ({{ package.reviews || 0 }} reviews)
+            </div>
+          </div>
+
+          <div class="price-row">
+            <div class="price">{{ formatPrice(package.price) }}</div>
+            <div class="price-sub">per person</div>
+          </div>
+
+          <p class="description">{{ package.description }}</p>
+
+          <div class="actions">
+            <button mat-stroked-button (click)="backToPackages()">
+              <mat-icon>arrow_back</mat-icon>
+              Back
+            </button>
+            <button mat-raised-button color="primary" (click)="bookNow()">
+              <mat-icon>booking</mat-icon>
+              Book Now
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="reviews-card">
+        <mat-card-header>
+          <mat-card-title>Ratings & Reviews</mat-card-title>
+          <mat-card-subtitle>Approved reviews from travelers</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="empty" *ngIf="reviews.length === 0">
+            No reviews yet.
+          </div>
+
+          <div class="review" *ngFor="let r of reviews">
+            <div class="review-header">
+              <div class="review-user">{{ r?.user?.name || 'User' }}</div>
+              <div class="review-date">{{ r?.createdAt | date:'mediumDate' }}</div>
+            </div>
+            <div class="stars">
+              <mat-icon *ngFor="let star of getReviewStars(r.rating || 0)" class="star filled">star</mat-icon>
+              <mat-icon *ngFor="let star of getReviewEmptyStars(r.rating || 0)" class="star empty">star_border</mat-icon>
+            </div>
+            <div class="review-comment" *ngIf="r.comment">{{ r.comment }}</div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

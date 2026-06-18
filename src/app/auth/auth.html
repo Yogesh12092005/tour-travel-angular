@@ -1,0 +1,249 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <mat-card class="login-card">
+      <!-- Header -->
+      <div class="auth-header">
+        <div class="logo-section">
+          <mat-icon class="logo-icon">travel_explore</mat-icon>
+          <h2>YSR Tour & Travels</h2>
+        </div>
+        <p class="auth-subtitle">Your gateway to amazing travel experiences</p>
+      </div>
+
+      <!-- Message Banner -->
+      <div *ngIf="authMessage" class="auth-message-banner">
+        <mat-icon class="message-icon">info</mat-icon>
+        <span class="message-text">{{ authMessage }}</span>
+      </div>
+
+      <!-- Tabs -->
+      <mat-tab-group [(selectedIndex)]="selectedTab" (selectedIndexChange)="onTabChange($event)" class="auth-tabs">
+        <!-- Login Tab -->
+        <mat-tab label="Login">
+          <div class="tab-content">
+            <form [formGroup]="loginForm" #loginFormDir="ngForm" (ngSubmit)="onLogin(loginFormDir)" class="auth-form">
+              <!-- Mobile Number -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Mobile Number</mat-label>
+                <input matInput 
+                       type="tel" 
+                       formControlName="mobile"
+                       placeholder="Enter your 10-digit mobile number"
+                       maxlength="10">
+                <mat-icon matPrefix>phone</mat-icon>
+                <mat-error *ngIf="loginForm.get('mobile')?.hasError('required') && (loginForm.get('mobile')?.touched || loginForm.get('mobile')?.dirty || loginSubmitted)">
+                  Mobile number is required
+                </mat-error>
+                <mat-error *ngIf="loginForm.get('mobile')?.hasError('pattern') && (loginForm.get('mobile')?.touched || loginForm.get('mobile')?.dirty || loginSubmitted)">
+                  Please enter a valid 10-digit mobile number
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Password -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Password</mat-label>
+                <input matInput 
+                       type="password" 
+                       formControlName="password"
+                       placeholder="Enter your password">
+                <mat-icon matPrefix>lock</mat-icon>
+                <mat-error *ngIf="loginForm.get('password')?.hasError('required') && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty || loginSubmitted)">
+                  Password is required
+                </mat-error>
+                <mat-error *ngIf="loginForm.get('password')?.hasError('minlength') && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty || loginSubmitted)">
+                  Password must be at least 6 characters
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Login Button -->
+              <button mat-raised-button 
+                      type="submit" 
+                      class="auth-button"
+                      color="primary"
+                      [disabled]="loading || loginForm.invalid">
+                <mat-icon *ngIf="!loading">login</mat-icon>
+                <mat-spinner *ngIf="loading" 
+                             diameter="20" 
+                             class="button-spinner">
+                </mat-spinner>
+                {{ loading ? 'Logging in...' : 'Login' }}
+              </button>
+
+              <!-- Forgot Password -->
+              <div class="form-footer">
+                <button mat-button type="button" class="link-button">
+                  Forgot Password?
+                </button>
+              </div>
+            </form>
+          </div>
+        </mat-tab>
+
+        <!-- Create Account Tab -->
+        <mat-tab label="Create Account">
+          <div class="tab-content">
+            <!-- Registration Form -->
+            <div *ngIf="!otpSent && !otpVerified" class="registration-section">
+              <form [formGroup]="registerForm" #registerFormDir="ngForm" (ngSubmit)="onRegister(registerFormDir)" class="auth-form">
+                <!-- Full Name -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Full Name</mat-label>
+                  <input matInput 
+                         type="text" 
+                         formControlName="fullName"
+                         placeholder="Enter your full name">
+                  <mat-icon matPrefix>person</mat-icon>
+                  <mat-error *ngIf="registerForm.get('fullName')?.hasError('required') && (registerForm.get('fullName')?.touched || registerForm.get('fullName')?.dirty || registerSubmitted)">
+                    Full name is required
+                  </mat-error>
+                  <mat-error *ngIf="registerForm.get('fullName')?.hasError('minlength') && (registerForm.get('fullName')?.touched || registerForm.get('fullName')?.dirty || registerSubmitted)">
+                    Name must be at least 2 characters
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Email -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Email Address</mat-label>
+                  <input matInput 
+                         type="email" 
+                         formControlName="email"
+                         placeholder="Enter your email address">
+                  <mat-icon matPrefix>email</mat-icon>
+                  <mat-error *ngIf="registerForm.get('email')?.hasError('required') && (registerForm.get('email')?.touched || registerForm.get('email')?.dirty || registerSubmitted)">
+                    Email is required
+                  </mat-error>
+                  <mat-error *ngIf="registerForm.get('email')?.hasError('email') && (registerForm.get('email')?.touched || registerForm.get('email')?.dirty || registerSubmitted)">
+                    Please enter a valid email address
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Mobile Number -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Mobile Number</mat-label>
+                  <input matInput 
+                         type="tel" 
+                         formControlName="mobile"
+                         placeholder="Enter your 10-digit mobile number"
+                         maxlength="10">
+                  <mat-icon matPrefix>phone</mat-icon>
+                  <mat-error *ngIf="registerForm.get('mobile')?.hasError('required') && (registerForm.get('mobile')?.touched || registerForm.get('mobile')?.dirty || registerSubmitted)">
+                    Mobile number is required
+                  </mat-error>
+                  <mat-error *ngIf="registerForm.get('mobile')?.hasError('pattern') && (registerForm.get('mobile')?.touched || registerForm.get('mobile')?.dirty || registerSubmitted)">
+                    Please enter a valid 10-digit mobile number
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Password -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Password</mat-label>
+                  <input matInput 
+                         type="password" 
+                         formControlName="password"
+                         placeholder="Create a strong password">
+                  <mat-icon matPrefix>lock</mat-icon>
+                  <mat-error *ngIf="registerForm.get('password')?.hasError('required') && (registerForm.get('password')?.touched || registerForm.get('password')?.dirty || registerSubmitted)">
+                    Password is required
+                  </mat-error>
+                  <mat-error *ngIf="registerForm.get('password')?.hasError('minlength') && (registerForm.get('password')?.touched || registerForm.get('password')?.dirty || registerSubmitted)">
+                    Password must be at least 6 characters
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Confirm Password -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Confirm Password</mat-label>
+                  <input matInput 
+                         type="password" 
+                         formControlName="confirmPassword"
+                         placeholder="Confirm your password">
+                  <mat-icon matPrefix>lock</mat-icon>
+                  <mat-error *ngIf="registerForm.get('confirmPassword')?.hasError('required') && (registerForm.get('confirmPassword')?.touched || registerForm.get('confirmPassword')?.dirty || registerSubmitted)">
+                    Please confirm your password
+                  </mat-error>
+                  <mat-error *ngIf="registerForm.errors?.['passwordMismatch'] && (registerForm.get('confirmPassword')?.touched || registerForm.get('confirmPassword')?.dirty || registerSubmitted)">
+                    Passwords do not match
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Create Account Button -->
+                <button mat-raised-button 
+                        type="submit" 
+                        class="auth-button"
+                        color="primary"
+                        [disabled]="loading || registerForm.invalid">
+                  <mat-icon *ngIf="!loading">person_add</mat-icon>
+                  <mat-spinner *ngIf="loading" 
+                               diameter="20" 
+                               class="button-spinner">
+                  </mat-spinner>
+                  {{ loading ? 'Creating Account...' : 'Create Account' }}
+                </button>
+              </form>
+            </div>
+
+            <!-- OTP Verification -->
+            <div *ngIf="otpSent && !otpVerified" class="otp-section">
+              <div class="otp-header">
+                <mat-icon class="otp-icon">verified_user</mat-icon>
+                <h3>Verify Your Mobile Number</h3>
+                <p>We've sent a 6-digit OTP to {{ registerForm.value.mobile }}</p>
+              </div>
+
+              <form [formGroup]="otpForm" #otpFormDir="ngForm" (ngSubmit)="onVerifyOTP(otpFormDir)" class="auth-form">
+                <!-- OTP Input -->
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Enter OTP</mat-label>
+                  <input matInput 
+                         type="text" 
+                         formControlName="otp"
+                         placeholder="Enter 6-digit OTP"
+                         maxlength="6">
+                  <mat-icon matPrefix>security</mat-icon>
+                  <mat-error *ngIf="otpForm.get('otp')?.hasError('required') && (otpForm.get('otp')?.touched || otpForm.get('otp')?.dirty || otpSubmitted)">
+                    OTP is required
+                  </mat-error>
+                  <mat-error *ngIf="otpForm.get('otp')?.hasError('pattern') && (otpForm.get('otp')?.touched || otpForm.get('otp')?.dirty || otpSubmitted)">
+                    Please enter a valid 6-digit OTP
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Verify Button -->
+                <button mat-raised-button 
+                        type="submit" 
+                        class="auth-button"
+                        color="primary"
+                        [disabled]="loading || otpForm.invalid">
+                  <mat-icon *ngIf="!loading">check_circle</mat-icon>
+                  <mat-spinner *ngIf="loading" 
+                               diameter="20" 
+                               class="button-spinner">
+                  </mat-spinner>
+                  {{ loading ? 'Verifying...' : 'Verify OTP' }}
+                </button>
+
+                <!-- Resend OTP -->
+                <div class="otp-actions">
+                  <button mat-button type="button" (click)="resendOTP()" class="link-button">
+                    Resend OTP
+                  </button>
+                  <button mat-button type="button" (click)="goBack()" class="link-button">
+                    <mat-icon>arrow_back</mat-icon>
+                    Back
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Success Message -->
+            <div *ngIf="otpVerified" class="success-section">
+              <mat-icon class="success-icon">check_circle</mat-icon>
+              <h3>Account Created Successfully!</h3>
+              <p>Your account has been created and verified. Redirecting to login...</p>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card>
+  </div>
+</div>

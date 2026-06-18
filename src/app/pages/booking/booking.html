@@ -1,0 +1,245 @@
+<div class="contact-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Booking</h1>
+        <p class="hero-subtitle">Complete the form below to book your tour package</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Form -->
+        <div class="form-section">
+          <mat-card class="contact-card">
+            <mat-card-header>
+              <mat-card-title style="margin-bottom: 15px;">Book your package</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+                <!-- Package Selection (if preselected) -->
+                <div *ngIf="selectedPackage" class="selected-package-info">
+                  <h3>Selected Package</h3>
+                  <div class="package-summary-card">
+                    <h4 class="package-title">{{ selectedPackage.title }}</h4>
+                    <p class="package-description">{{ selectedPackage.description }}</p>
+
+                    <div class="package-info-rows">
+                      <div class="info-row">
+                        <mat-icon class="info-icon">location_on</mat-icon>
+                        <div class="info-text">
+                          <div class="info-label">Location</div>
+                          <div class="info-value">{{ selectedPackage.location }}</div>
+                        </div>
+                      </div>
+
+                      <div class="info-row">
+                        <mat-icon class="info-icon">schedule</mat-icon>
+                        <div class="info-text">
+                          <div class="info-label">Duration</div>
+                          <div class="info-value">{{ selectedPackage.duration }}</div>
+                        </div>
+                      </div>
+
+                      <div class="info-row">
+                        <mat-icon class="info-icon">currency_rupee</mat-icon>
+                        <div class="info-text">
+                          <div class="info-label">Price</div>
+                          <div class="info-value price">{{ formatPrice(selectedPackage.price) }}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div *ngIf="selectedPackage" class="selected-package-divider"></div>
+
+                <!-- Form Fields -->
+                <div class="form-grid">
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Full Name</mat-label>
+                      <input matInput formControlName="name" placeholder="Enter your full name">
+                      <mat-error *ngIf="bookingForm.controls['name'].invalid && bookingForm.controls['name'].touched">
+                        {{ bookingForm.controls['name'].errors?.['required'] ? 'Name is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Email Address *</mat-label>
+                      <input matInput type="email" formControlName="email" placeholder="your.email@example.com">
+                      <mat-error *ngIf="bookingForm.controls['email'].invalid && bookingForm.controls['email'].touched">
+                        {{ bookingForm.controls['email'].errors?.['required'] ? 'Email is required' : '' }}
+                        {{ bookingForm.controls['email'].errors?.['email'] ? 'Please enter a valid email' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Phone Number *</mat-label>
+                      <input matInput formControlName="phone" placeholder="+91 98765 43210">
+                      <mat-error *ngIf="bookingForm.controls['phone'].invalid && bookingForm.controls['phone'].touched">
+                        {{ bookingForm.controls['phone'].errors?.['required'] ? 'Phone number is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Subject *</mat-label>
+                      <input matInput formControlName="subject" placeholder="How can we help you?">
+                      <mat-error *ngIf="bookingForm.controls['subject'].invalid && bookingForm.controls['subject'].touched">
+                        {{ bookingForm.controls['subject'].errors?.['required'] ? 'Subject is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Message *</mat-label>
+                      <textarea matInput formControlName="message" rows="4" placeholder="Tell us about your travel plans..."></textarea>
+                      <mat-error *ngIf="bookingForm.controls['message'].invalid && bookingForm.controls['message'].touched">
+                        {{ bookingForm.controls['message'].errors?.['required'] ? 'Message is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Package</mat-label>
+                      <mat-select formControlName="packageId">
+                        <mat-option value="">Select a package (optional)</mat-option>
+                        <mat-option *ngFor="let pkg of packages" [value]="pkg._id">
+                          {{ pkg.title }} - {{ formatPrice(pkg.price) }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Preferred Travel Date *</mat-label>
+                      <input matInput type="date" formControlName="travelDate">
+                      <mat-error *ngIf="bookingForm.controls['travelDate'].invalid && bookingForm.controls['travelDate'].touched">
+                        {{ bookingForm.controls['travelDate'].errors?.['required'] ? 'Travel date is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Number of Travelers *</mat-label>
+                      <input matInput type="number" formControlName="travelers" min="1" max="20">
+                      <mat-error *ngIf="bookingForm.controls['travelers'].invalid && bookingForm.controls['travelers'].touched">
+                        {{ bookingForm.controls['travelers'].errors?.['required'] ? 'Number of travelers is required' : '' }}
+                        {{ bookingForm.controls['travelers'].errors?.['min'] ? 'Minimum 1 traveler required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Travel Method</mat-label>
+                      <mat-select formControlName="travelMethod">
+                        <mat-option value="">Select a travel method</mat-option>
+                        <mat-option value="train">Train</mat-option>
+                        <mat-option value="bus">Bus</mat-option>
+                        <mat-option value="car">Car</mat-option>
+                        <mat-option value="flight">Flight</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="form-group full-width">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Special Requests</mat-label>
+                      <textarea matInput formControlName="specialRequests" rows="3" placeholder="Any special requirements or preferences?"></textarea>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button mat-stroked-button 
+                          type="button"
+                          (click)="resetForm()"
+                          [disabled]="submitting">
+                    <mat-icon>clear</mat-icon>
+                    Clear Form
+                  </button>
+                  <button mat-raised-button 
+                          color="primary" 
+                          type="submit"
+                          [disabled]="bookingForm.invalid || submitting">
+                    <mat-icon *ngIf="!submitting">send</mat-icon>
+                    <mat-progress-spinner *ngIf="submitting" mode="indeterminate" diameter="20"></mat-progress-spinner>
+                    {{ submitting ? 'Sending...' : 'Submit Form' }}
+                  </button>
+                </div>
+              </form>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="info-section">
+          <mat-card class="info-card">
+            <mat-card-header>
+              <mat-card-title>Contact Information</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="contact-info">
+                <div class="contact-item">
+                  <mat-icon class="contact-icon">location_on</mat-icon>
+                  <div class="contact-details">
+                    <h4>Head Office</h4>
+                    <p>123 Main Street, Mumbai, Maharashtra 400001, India</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <mat-icon class="contact-icon">phone</mat-icon>
+                  <div class="contact-details">
+                    <h4>Phone</h4>
+                    <p>+91 98765 43210</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <mat-icon class="contact-icon">email</mat-icon>
+                  <div class="contact-details">
+                    <h4>Email</h4>
+                    <p>info@ysrtours.com</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <mat-icon class="contact-icon">schedule</mat-icon>
+                  <div class="contact-details">
+                    <h4>Business Hours</h4>
+                    <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                    <p>Sunday: Closed</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="map-section">
+                <h4>Find Us</h4>
+                <div class="map-placeholder">
+                  <mat-icon class="map-icon">map</mat-icon>
+                  <p>Interactive map coming soon!</p>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

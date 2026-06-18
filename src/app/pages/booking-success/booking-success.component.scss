@@ -1,0 +1,596 @@
+// Variables
+$success-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$success-green: #10b981;
+$success-light: #d1fae5;
+$white: #ffffff;
+$text-dark: #1f2937;
+$text-grey: #6b7280;
+$border-radius: 16px;
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 32px;
+$spacing-xl: 40px;
+$spacing-xxl: 60px;
+$shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+$shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.12);
+$shadow-large: 0 20px 40px rgba(0, 0, 0, 0.15);
+
+// Font Family
+$font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+.booking-success-page {
+  min-height: 100vh;
+  background: $success-gradient;
+  font-family: $font-family;
+  position: relative;
+  overflow: hidden;
+
+  // Radial glow effect
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  .success-main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-xxl $spacing-lg;
+    position: relative;
+    z-index: 1;
+  }
+
+  .success-container {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .success-card {
+    background: $white;
+    border-radius: $border-radius;
+    box-shadow: $shadow-large;
+    padding: $spacing-xl;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+
+    // Confetti effect (subtle)
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(16, 185, 129, 0.03) 50%,
+        transparent 70%
+      );
+      animation: shimmer 3s ease-in-out infinite;
+    }
+  }
+
+  // Success Icon Section
+  .success-icon-section {
+    margin-bottom: $spacing-lg;
+
+    .success-icon-container {
+      width: 100px;
+      height: 100px;
+      background: $success-light;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto $spacing-md;
+      animation: successBounce 1s ease-out, successPulse 2s ease-in-out infinite 1s;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+
+      .success-icon {
+        font-size: 3.5rem !important;
+        color: $success-green;
+        font-weight: bold;
+        width: 3.5rem !important;
+        height: 3.5rem !important;
+        line-height: 3.5rem !important;
+        
+        // Fallback for Material Icons
+        &::before {
+          content: "✓";
+          font-family: Arial, sans-serif;
+          display: block;
+          text-align: center;
+          font-size: 3rem;
+          color: $success-green;
+        }
+        
+        // Hide the default icon if fallback is used
+        &[font-icon="done_all"]::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  // Main Heading
+  .success-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: $spacing-md;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+
+  // Confirmation Message
+  .confirmation-message {
+    font-size: 1.1rem;
+    color: $text-grey;
+    line-height: 1.6;
+    margin-bottom: $spacing-xl;
+    font-weight: 500;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+  }
+
+  // Booking Details Summary
+  .booking-summary {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-lg;
+    text-align: left;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+    border: 1px solid #e9ecef;
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      margin-bottom: $spacing-md;
+
+      .summary-icon {
+        color: #667eea;
+        font-size: 1.5rem;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: $text-dark;
+        margin: 0;
+      }
+    }
+
+    .summary-content {
+      .detail-row {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        padding: $spacing-sm 0;
+
+        .detail-icon {
+          color: #667eea;
+          font-size: 1.2rem;
+          min-width: 24px;
+        }
+
+        .detail-content {
+          flex: 1;
+
+          .detail-label {
+            display: block;
+            font-size: 0.9rem;
+            color: $text-grey;
+            margin-bottom: 2px;
+            font-weight: 500;
+          }
+
+          .detail-value {
+            font-size: 1rem;
+            color: $text-dark;
+            font-weight: 600;
+          }
+
+          .total-amount {
+            color: $success-green;
+            font-size: 1.2rem;
+            font-weight: 700;
+          }
+        }
+
+        &.total-row {
+          background: $success-light;
+          border-radius: 8px;
+          padding: $spacing-md;
+          margin-top: $spacing-sm;
+
+          .detail-icon {
+            color: $success-green;
+          }
+        }
+      }
+
+      .detail-divider {
+        height: 1px;
+        background: #e9ecef;
+        margin: $spacing-sm 0;
+      }
+    }
+  }
+
+  // Email Confirmation Notice
+  .email-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-lg;
+    padding: $spacing-sm;
+    background: #f0fdf4;
+    border-radius: 8px;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+
+    .email-icon {
+      color: $success-green;
+      font-size: 1.2rem;
+    }
+
+    span {
+      font-size: 0.9rem;
+      color: $text-grey;
+      font-weight: 500;
+    }
+  }
+
+  // Action Buttons Section
+  .action-buttons {
+    display: flex;
+    gap: $spacing-md;
+    justify-content: center;
+    margin-bottom: $spacing-lg;
+    animation: fadeInUp 0.8s ease-out 0.7s both;
+
+    .primary-button {
+      background: $success-gradient;
+      color: $white;
+      border: none;
+      border-radius: 10px;
+      padding: $spacing-sm $spacing-lg;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-medium;
+        filter: brightness(1.05);
+      }
+
+      .button-icon {
+        font-size: 1.1rem;
+      }
+    }
+
+    .secondary-button {
+      border: 2px solid #e5e7eb;
+      background: $white;
+      color: $text-dark;
+      border-radius: 10px;
+      padding: $spacing-sm $spacing-lg;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      &:hover {
+        background: #f9fafb;
+        border-color: #d1d5db;
+        transform: translateY(-1px);
+        box-shadow: $shadow-soft;
+      }
+
+      .button-icon {
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  // Extra Actions
+  .extra-actions {
+    display: flex;
+    gap: $spacing-lg;
+    justify-content: center;
+    margin-bottom: $spacing-lg;
+    animation: fadeInUp 0.8s ease-out 0.8s both;
+
+    .action-link {
+      color: #667eea;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      &:hover {
+        color: #5a67d8;
+        background: rgba(102, 126, 234, 0.05);
+        border-radius: 6px;
+        padding: $spacing-xs $spacing-sm;
+      }
+
+      .action-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  // Support Link
+  .support-link {
+    animation: fadeInUp 0.8s ease-out 0.9s both;
+
+    .support-text {
+      color: $text-grey;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: $spacing-xs;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: #667eea;
+        text-decoration: underline;
+      }
+
+      .support-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes successBounce {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes successPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .booking-success-page {
+    .success-main {
+      padding: $spacing-lg $spacing-md;
+    }
+
+    .success-card {
+      padding: $spacing-lg;
+    }
+
+    .success-icon-section {
+      .success-icon-container {
+        width: 80px;
+        height: 80px;
+
+        .success-icon {
+          font-size: 2.5rem;
+        }
+      }
+    }
+
+    .success-title {
+      font-size: 1.8rem;
+    }
+
+    .confirmation-message {
+      font-size: 1rem;
+    }
+
+    .booking-summary {
+      padding: $spacing-md;
+
+      .summary-header {
+        h3 {
+          font-size: 1.1rem;
+        }
+      }
+
+      .summary-content {
+        .detail-row {
+          .detail-content {
+            .detail-value {
+              font-size: 0.95rem;
+            }
+
+            .total-amount {
+              font-size: 1.1rem;
+            }
+          }
+        }
+      }
+    }
+
+    .next-steps {
+      padding: $spacing-md;
+
+      .next-steps-header {
+        h3 {
+          font-size: 1rem;
+        }
+      }
+
+      .next-steps-content {
+        font-size: 0.9rem;
+      }
+    }
+
+    .action-buttons {
+      flex-direction: column;
+      gap: $spacing-sm;
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .extra-actions {
+      flex-direction: column;
+      gap: $spacing-sm;
+      align-items: center;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-success-page {
+    .success-main {
+      padding: $spacing-md $spacing-sm;
+    }
+
+    .success-card {
+      padding: $spacing-md;
+    }
+
+    .success-icon-section {
+      margin-bottom: $spacing-md;
+
+      .success-icon-container {
+        width: 70px;
+        height: 70px;
+
+        .success-icon {
+          font-size: 2rem;
+        }
+      }
+    }
+
+    .success-title {
+      font-size: 1.5rem;
+    }
+
+    .confirmation-message {
+      font-size: 0.95rem;
+      margin-bottom: $spacing-lg;
+    }
+
+    .booking-summary {
+      margin-bottom: $spacing-md;
+      padding: $spacing-sm;
+
+      .summary-header {
+        margin-bottom: $spacing-sm;
+
+        h3 {
+          font-size: 1rem;
+        }
+      }
+
+      .summary-content {
+        .detail-row {
+          padding: $spacing-xs 0;
+
+          .detail-content {
+            .detail-label {
+              font-size: 0.85rem;
+            }
+
+            .detail-value {
+              font-size: 0.9rem;
+            }
+
+            .total-amount {
+              font-size: 1rem;
+            }
+          }
+
+          &.total-row {
+            padding: $spacing-sm;
+          }
+        }
+      }
+    }
+
+    .next-steps {
+      margin-bottom: $spacing-md;
+      padding: $spacing-sm;
+
+      .email-notice {
+        margin-bottom: $spacing-md;
+        padding: $spacing-xs;
+
+        span {
+          font-size: 0.85rem;
+        }
+      }
+
+      .action-buttons {
+        margin-bottom: $spacing-md;
+      }
+
+      .extra-actions {
+        margin-bottom: $spacing-md;
+      }
+    }
+  }
+}

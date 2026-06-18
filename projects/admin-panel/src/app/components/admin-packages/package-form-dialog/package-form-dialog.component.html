@@ -1,0 +1,79 @@
+<h2 mat-dialog-title>{{ mode === 'create' ? 'Add Package' : 'Edit Package' }}</h2>
+
+<div mat-dialog-content>
+  <form [formGroup]="form" class="form">
+    <div class="grid">
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" />
+        <mat-error *ngIf="form.get('title')?.hasError('required')">Title is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="4" formControlName="description"></textarea>
+        <mat-error *ngIf="form.get('description')?.hasError('required')">Description is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" formControlName="price" />
+        <mat-error *ngIf="form.get('price')?.hasError('required')">Price is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Duration</mat-label>
+        <input matInput formControlName="duration" placeholder="e.g. 3 Days" />
+        <mat-error *ngIf="form.get('duration')?.hasError('required')">Duration is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category">
+          <mat-option *ngFor="let c of categories" [value]="c">{{ c }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" />
+        <mat-error *ngIf="form.get('location')?.hasError('required')">Location is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Start Location</mat-label>
+        <input matInput formControlName="startLocation" placeholder="Tour starts from" />
+        <mat-error *ngIf="form.get('startLocation')?.hasError('required')">Start Location is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>End Location</mat-label>
+        <input matInput formControlName="endLocation" placeholder="Tour ends at" />
+        <mat-error *ngIf="form.get('endLocation')?.hasError('required')">End Location is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Image URL</mat-label>
+        <input matInput formControlName="image" placeholder="https://..." />
+        <mat-error *ngIf="form.get('image')?.hasError('required')">Image is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Highlights</mat-label>
+        <textarea matInput rows="3" formControlName="highlights" placeholder="Enter highlights separated by commas (e.g. Free WiFi, Breakfast included, Airport transfer)"></textarea>
+        <mat-hint>Enter highlights separated by commas</mat-hint>
+      </mat-form-field>
+
+      <div class="toggle full">
+        <mat-slide-toggle formControlName="available">Available</mat-slide-toggle>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">
+    {{ mode === 'create' ? 'Create' : 'Update' }}
+  </button>
+</div>

@@ -1,0 +1,316 @@
+<div class="payment-page">
+  <!-- Loading State -->
+  <div class="loading-overlay" *ngIf="processingPayment">
+    <div class="loading-content">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+      <h3>Processing Payment...</h3>
+      <p>Please wait while we process your payment</p>
+    </div>
+  </div>
+
+  <!-- Success State -->
+  <div class="success-overlay" *ngIf="paymentSuccess">
+    <div class="success-content">
+      <mat-icon class="success-icon">check_circle</mat-icon>
+      <h2>Payment Successful!</h2>
+      <p>Your booking has been confirmed. Redirecting to success page...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-overlay" *ngIf="paymentError">
+    <div class="error-content">
+      <mat-icon class="error-icon">error</mat-icon>
+      <h2>Payment Failed</h2>
+      <p>There was an issue processing your payment. Please try again.</p>
+      <button mat-raised-button color="primary" (click)="retryPayment()">
+        <mat-icon>refresh</mat-icon>
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Payment Content -->
+  <div class="payment-container" *ngIf="!processingPayment && !paymentSuccess && !paymentError">
+    <!-- Header Section -->
+    <header class="payment-header">
+      <div class="header-content">
+        <div class="header-icon">
+          <mat-icon>lock</mat-icon>
+        </div>
+        <div class="header-text">
+          <h1 class="header-title">Complete Your Payment</h1>
+          <p class="header-subtitle">
+            <mat-icon class="secure-icon">security</mat-icon>
+            Secure payment processing for your travel booking
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Payment Content -->
+    <main class="payment-main">
+      <div class="payment-grid">
+        
+        <!-- Booking Summary Card -->
+        <section class="summary-section">
+          <div class="payment-card">
+            <div class="card-header">
+              <mat-icon class="card-icon">calendar_today</mat-icon>
+              <h2 class="card-title">Booking Summary</h2>
+            </div>
+            
+            <div class="card-content">
+              <div class="booking-details">
+                <div class="detail-row">
+                  <mat-icon class="detail-icon">travel_explore</mat-icon>
+                  <div class="detail-content">
+                    <span class="detail-label">Package Name</span>
+                    <span class="detail-value">{{ bookingData?.packageName }}</span>
+                  </div>
+                </div>
+
+                <div class="detail-row">
+                  <mat-icon class="detail-icon">event</mat-icon>
+                  <div class="detail-content">
+                    <span class="detail-label">Travel Date</span>
+                    <span class="detail-value">{{ bookingData?.travelDate }}</span>
+                  </div>
+                </div>
+
+                <div class="detail-row">
+                  <mat-icon class="detail-icon">people</mat-icon>
+                  <div class="detail-content">
+                    <span class="detail-label">Number of Travelers</span>
+                    <span class="detail-value">{{ bookingData?.travelers }}</span>
+                  </div>
+                </div>
+
+                <div class="detail-row">
+                  <mat-icon class="detail-icon">directions_car</mat-icon>
+                  <div class="detail-content">
+                    <span class="detail-label">Travel Method</span>
+                    <span class="detail-value">{{ getPaymentMethodName(bookingData?.travelMethod || '') }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="price-divider"></div>
+
+              <div class="price-breakdown">
+                <div class="price-row">
+                  <span class="price-label">Base Price ({{ bookingData?.travelers }} × {{ formatPrice(bookingData?.packagePrice || 0) }})</span>
+                  <span class="price-value">{{ formatPrice(bookingData?.basePrice || 0) }}</span>
+                </div>
+                <div class="price-row gst-row">
+                  <span class="price-label">GST ({{ gstPercentage }}%)</span>
+                  <span class="price-value gst-value">{{ formatPrice(bookingData?.gstAmount || 0) }}</span>
+                </div>
+                <div class="price-row total-row">
+                  <span class="price-label total-label">Total Payable Amount</span>
+                  <span class="price-value total-value">{{ formatPrice(bookingData?.totalPrice || 0) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Payment Details Section -->
+        <section class="payment-details-section">
+          <div class="payment-card">
+            <div class="card-header">
+              <mat-icon class="card-icon">credit_card</mat-icon>
+              <h2 class="card-title">Payment Details</h2>
+            </div>
+            
+            <div class="card-content">
+              <p class="payment-subtitle">Select Payment Method</p>
+
+              <!-- Payment Method Selection -->
+              <div class="payment-methods">
+                <div class="payment-method-grid">
+                  <div class="payment-method-card" 
+                       [class.active]="currentPaymentMethod === 'upi'"
+                       (click)="paymentForm.get('paymentMethod')?.setValue('upi')">
+                    <mat-icon class="method-icon">account_balance</mat-icon>
+                    <span class="method-name">UPI</span>
+                  </div>
+
+                  <div class="payment-method-card" 
+                       [class.active]="currentPaymentMethod === 'debit'"
+                       (click)="paymentForm.get('paymentMethod')?.setValue('debit')">
+                    <mat-icon class="method-icon">credit_card</mat-icon>
+                    <span class="method-name">Debit Card</span>
+                  </div>
+
+                  <div class="payment-method-card" 
+                       [class.active]="currentPaymentMethod === 'credit'"
+                       (click)="paymentForm.get('paymentMethod')?.setValue('credit')">
+                    <mat-icon class="method-icon">payment</mat-icon>
+                    <span class="method-name">Credit Card</span>
+                  </div>
+
+                  <div class="payment-method-card" 
+                       [class.active]="currentPaymentMethod === 'netbanking'"
+                       (click)="paymentForm.get('paymentMethod')?.setValue('netbanking')">
+                    <mat-icon class="method-icon">account_balance</mat-icon>
+                    <span class="method-name">Net Banking</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Customer Details -->
+              <div class="customer-details">
+                <h3 class="customer-title">Customer Details</h3>
+                <div class="customer-grid">
+                  <div class="customer-item">
+                    <span class="customer-label">Name</span>
+                    <span class="customer-value">{{ bookingData?.name }}</span>
+                  </div>
+                  <div class="customer-item">
+                    <span class="customer-label">Email</span>
+                    <span class="customer-value">{{ bookingData?.email }}</span>
+                  </div>
+                  <div class="customer-item">
+                    <span class="customer-label">Phone</span>
+                    <span class="customer-value">{{ bookingData?.phone }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Form -->
+              <form [formGroup]="paymentForm" (ngSubmit)="processPayment()" class="payment-form">
+                <!-- UPI Payment -->
+                <div class="upi-section" *ngIf="currentPaymentMethod === 'upi'">
+                  <div class="form-field">
+                    <label class="field-label">UPI ID</label>
+                    <input matInput 
+                           formControlName="upiId" 
+                           placeholder="example@upi"
+                           class="payment-input">
+                    <div class="error-message" 
+                         *ngIf="isFieldInvalid('upiId')">
+                      {{ getFieldError('upiId') }}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card Payment -->
+                <div class="card-section" *ngIf="currentPaymentMethod === 'debit' || currentPaymentMethod === 'credit'">
+                  <div class="form-field">
+                    <label class="field-label">Card Number</label>
+                    <input matInput 
+                           formControlName="cardNumber" 
+                           placeholder="1234 5678 9012 3456"
+                           class="payment-input">
+                    <div class="error-message" 
+                         *ngIf="isFieldInvalid('cardNumber')">
+                      {{ getFieldError('cardNumber') }}
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="field-label">Cardholder Name</label>
+                    <input matInput 
+                           formControlName="cardHolder" 
+                           placeholder="John Doe"
+                           class="payment-input">
+                    <div class="error-message" 
+                         *ngIf="isFieldInvalid('cardHolder')">
+                      {{ getFieldError('cardHolder') }}
+                    </div>
+                  </div>
+
+                  <div class="card-row">
+                    <div class="form-field half-width">
+                      <label class="field-label">Expiry Date</label>
+                      <input matInput 
+                             formControlName="expiryDate" 
+                             placeholder="MM/YY"
+                             class="payment-input">
+                      <div class="error-message" 
+                           *ngIf="isFieldInvalid('expiryDate')">
+                        {{ getFieldError('expiryDate') }}
+                      </div>
+                    </div>
+
+                    <div class="form-field half-width">
+                      <label class="field-label">CVV</label>
+                      <input matInput 
+                             formControlName="cvv" 
+                             placeholder="123"
+                             class="payment-input">
+                      <div class="error-message" 
+                           *ngIf="isFieldInvalid('cvv')">
+                        {{ getFieldError('cvv') }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Net Banking -->
+                <div class="netbanking-section" *ngIf="currentPaymentMethod === 'netbanking'">
+                  <div class="form-field">
+                    <label class="field-label">Bank Name</label>
+                    <input matInput 
+                           formControlName="bankName" 
+                           placeholder="State Bank of India"
+                           class="payment-input">
+                    <div class="error-message" 
+                         *ngIf="isFieldInvalid('bankName')">
+                      {{ getFieldError('bankName') }}
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="field-label">Account Number</label>
+                    <input matInput 
+                           formControlName="accountNumber" 
+                           placeholder="123456789012"
+                           class="payment-input">
+                    <div class="error-message" 
+                         *ngIf="isFieldInvalid('accountNumber')">
+                      {{ getFieldError('accountNumber') }}
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="field-label">IFSC Code</label>
+                    <input matInput 
+                           formControlName="ifscCode" 
+                           placeholder="SBIN0001234"
+                           class="payment-input"
+                           style="text-transform: uppercase;">
+                    <div class="error-message" 
+                         *ngIf="isFieldInvalid('ifscCode')">
+                      {{ getFieldError('ifscCode') }}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pay Button -->
+                <div class="pay-button-container">
+                  <button type="button" 
+                          mat-raised-button 
+                          color="primary" 
+                          class="pay-button"
+                          [disabled]="!isCurrentPaymentMethodValid() || processingPayment"
+                          (click)="processPayment()">
+                    <mat-icon *ngIf="!processingPayment">payments</mat-icon>
+                    <mat-progress-spinner *ngIf="processingPayment" mode="indeterminate" diameter="20"></mat-progress-spinner>
+                    {{ processingPayment ? 'Processing...' : 'Pay ' + formatPrice(bookingData?.totalPrice || 0) }}
+                  </button>
+                  
+                  <div class="security-note">
+                    <mat-icon class="security-lock">lock</mat-icon>
+                    <span>Your payment is secured with 256-bit SSL encryption</span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>

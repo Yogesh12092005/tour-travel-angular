@@ -1,0 +1,124 @@
+<div class="gallery-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Travel Gallery</h1>
+        <p class="hero-subtitle">Explore our collection of beautiful destinations and memorable moments</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters Section -->
+  <section class="filters-section">
+    <div class="container">
+      <div class="filters-container">
+        <div class="filter-group">
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput 
+                   [(ngModel)]="searchTerm" 
+                   (ngModelChange)="onSearchChange()"
+                   (input)="clearInputError()"
+                   placeholder="Search images...">
+          </mat-form-field>
+        </div>
+
+        <div class="filter-group">
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Tour Type</mat-label>
+            <mat-select [(ngModel)]="selectedTourType" (selectionChange)="onTourTypeChange()">
+              <!-- <mat-option value="">All Types</mat-option> -->
+              <mat-option *ngFor="let tourType of tourTypes" [value]="tourType.value">
+                {{ tourType.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <button mat-raised-button 
+                color="accent" 
+                class="clear-filters-btn"
+                (click)="clearFilters()">
+          <mat-icon>clear</mat-icon>
+          Clear Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section class="gallery-section">
+    <div class="container">
+      <!-- Loading State -->
+      <div *ngIf="loading" class="loading-container">
+        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+        <p>Loading beautiful images...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="error" class="error-container">
+        <mat-icon class="error-icon">error</mat-icon>
+        <p>{{ error }}</p>
+        <button mat-raised-button color="primary" (click)="loadGalleryImages()">
+          <mat-icon>refresh</mat-icon>
+          Try Again
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div *ngIf="!loading && !error" class="gallery-grid">
+        <div class="gallery-item" *ngFor="let image of filteredImages">
+          <mat-card class="gallery-card">
+            <div class="image-container">
+              <img [src]="image.url || image.image" 
+                   [alt]="image.title" 
+                   class="gallery-image"
+                   loading="lazy"
+                   referrerpolicy="no-referrer"
+                   (error)="onImgError($event)"
+                   (click)="openImageModal(image)">
+              
+              <div class="image-overlay">
+                <div class="image-actions">
+                  <button mat-icon-button 
+                          class="action-btn"
+                          (click)="downloadImage(image)">
+                    <mat-icon>download</mat-icon>
+                  </button>
+                  <button mat-icon-button 
+                          class="action-btn"
+                          (click)="shareImage(image)">
+                    <mat-icon>share</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="image-info">
+              <h3 class="image-title">{{ image.title }}</h3>
+              <p class="image-description">{{ image.description }}</p>
+              <div class="image-meta">
+                <span class="image-location">
+                  <mat-icon>location_on</mat-icon>
+                  {{ image.location || 'Location' }}
+                </span>
+                <span class="image-tour-type">
+                  <span class="tour-type-emoji">{{ getTourTypeIcon(image.tourType) }}</span>
+                  {{ image.tourType || 'Tour Type' }}
+                </span>
+              </div>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+
+      <!-- No Results -->
+      <div *ngIf="!loading && !error && filteredImages.length === 0" class="no-results">
+        <mat-icon class="no-results-icon">search_off</mat-icon>
+        <h3>No images found</h3>
+        <p>Try adjusting your filters or search terms to find images.</p>
+      </div>
+    </div>
+  </section>
+</div>

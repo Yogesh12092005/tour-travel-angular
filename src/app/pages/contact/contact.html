@@ -1,0 +1,148 @@
+<div class="contact-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Contact Us</h1>
+        <p class="hero-subtitle">Get in touch with YSR Tour & Travels for your dream vacation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Form -->
+        <div class="form-section">
+          <mat-card class="contact-card">
+            <mat-card-header>
+              <mat-card-title style="margin-bottom: 15px;">Send us a Message</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+                <!-- Form Fields -->
+                <div class="form-grid">
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Full Name</mat-label>
+                      <input matInput formControlName="name" placeholder="Enter your full name">
+                      <mat-error *ngIf="contactForm.controls['name'].invalid && contactForm.controls['name'].touched">
+                        {{ contactForm.controls['name'].errors?.['required'] ? 'Name is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Email Address *</mat-label>
+                      <input matInput type="email" formControlName="email" placeholder="your.email@example.com">
+                      <mat-error *ngIf="contactForm.controls['email'].invalid && contactForm.controls['email'].touched">
+                        {{ contactForm.controls['email'].errors?.['required'] ? 'Email is required' : '' }}
+                        {{ contactForm.controls['email'].errors?.['email'] ? 'Please enter a valid email' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Phone Number *</mat-label>
+                      <input matInput formControlName="phone" placeholder="+91 98765 43210">
+                      <mat-error *ngIf="contactForm.controls['phone'].invalid && contactForm.controls['phone'].touched">
+                        {{ contactForm.controls['phone'].errors?.['required'] ? 'Phone number is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Subject *</mat-label>
+                      <input matInput formControlName="subject" placeholder="How can we help you?">
+                      <mat-error *ngIf="contactForm.controls['subject'].invalid && contactForm.controls['subject'].touched">
+                        {{ contactForm.controls['subject'].errors?.['required'] ? 'Subject is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Message *</mat-label>
+                      <textarea matInput formControlName="message" rows="4" placeholder="Tell us about your travel plans..."></textarea>
+                      <mat-error *ngIf="contactForm.controls['message'].invalid && contactForm.controls['message'].touched">
+                        {{ contactForm.controls['message'].errors?.['required'] ? 'Message is required' : '' }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button mat-stroked-button 
+                          type="button"
+                          (click)="resetForm()"
+                          [disabled]="submitting">
+                    <mat-icon>clear</mat-icon>
+                    Clear Form
+                  </button>
+                  <button mat-raised-button 
+                          color="primary" 
+                          type="submit"
+                          [disabled]="contactForm.invalid || submitting">
+                    <mat-icon *ngIf="!submitting">send</mat-icon>
+                    <mat-progress-spinner *ngIf="submitting" mode="indeterminate" diameter="20"></mat-progress-spinner>
+                    {{ submitting ? 'Sending...' : 'Send Message' }}
+                  </button>
+                </div>
+              </form>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="info-section">
+          <mat-card class="info-card">
+            <mat-card-header>
+              <mat-card-title>Contact Information</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="contact-info">
+                <div class="contact-item">
+                  <mat-icon class="contact-icon">location_on</mat-icon>
+                  <div class="contact-details">
+                    <!-- <h4>Head Office :</h4> -->
+                    <p>142 Harinagar 2, Surat, Gujrat 394210, India</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <mat-icon class="contact-icon">phone</mat-icon>
+                  <div class="contact-details">
+                    <!-- <h4>Phone :</h4> -->
+                    <p>+91 98637 81263</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <mat-icon class="contact-icon">email</mat-icon>
+                  <div class="contact-details">
+                    <!-- <h4>Email :</h4> -->
+                    <p>ysrtour@gmail.com</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <mat-icon class="contact-icon">schedule</mat-icon>
+                  <!-- <h4>Business Hours :</h4> -->
+                  <div class="contact-details">
+                    <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                    <p>Sunday: Closed</p>
+                  </div>
+                </div>
+              </div>
+ 
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

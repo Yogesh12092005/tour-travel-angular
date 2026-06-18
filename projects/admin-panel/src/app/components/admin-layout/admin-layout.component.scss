@@ -1,0 +1,80 @@
+.admin-shell {
+  height: 100vh;
+  background: #f5f5f5;
+}
+
+.admin-sidenav {
+  width: 280px;
+  background: #0b1220;
+  color: #fff;
+}
+
+.brand {
+  padding: 20px 16px;
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.admin-user {
+  padding: 8px 16px 16px 16px;
+}
+
+.admin-user-name {
+  font-weight: 600;
+}
+
+.admin-user-email {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.nav a {
+  color: #ffffff;
+}
+
+.admin-sidenav .mat-mdc-list-item {
+  color: #ffffff;
+}
+
+.admin-sidenav .mat-mdc-list-item .mdc-list-item__primary-text {
+  color: #ffffff;
+}
+
+.admin-sidenav .mat-icon {
+  color: #ffffff;
+}
+
+.nav a.active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-content {
+  background: #f5f5f5;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-title {
+  margin-left: 12px;
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.page {
+  padding: 20px;
+}
